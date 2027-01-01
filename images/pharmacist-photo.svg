@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Dr. Priya Sharma - Registered Pharmacist (Demo Photo)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7F2F8"/>
+      <stop offset="100%" stop-color="#D2E6F2"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="140" x2="0" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EDF2F7"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="240" height="240" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="240" height="240" fill="url(#bg)"/>
+    <!-- Subtle backdrop circle -->
+    <circle cx="120" cy="110" r="88" fill="#FFFFFF" opacity="0.35"/>
+    <!-- Hair back -->
+    <path d="M74 98 C72 58 92 42 120 42 C148 42 168 58 166 98 L168 150 Q120 162 72 150 Z" fill="#2A2422"/>
+    <!-- Shoulders & white pharmacist lab coat -->
+    <path d="M32 246 C36 186 72 166 120 166 C168 166 204 186 208 246 Z" fill="url(#coat)"/>
+    <!-- Navy inner blouse -->
+    <path d="M98 168 L120 218 L142 168 Z" fill="#324E90"/>
+    <!-- Lab coat lapels -->
+    <path d="M96 168 L118 224 L106 232 L78 180 Z" fill="#F1F5F9"/>
+    <path d="M144 168 L122 224 L134 232 L162 180 Z" fill="#F1F5F9"/>
+    <!-- Subtle stethoscope / lanyard accent -->
+    <path d="M100 172 C96 200 94 218 98 232" stroke="#53A2C7" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M140 172 C144 200 146 218 142 232" stroke="#53A2C7" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="142" cy="228" r="6" fill="#324E90"/>
+    <!-- ID badge -->
+    <rect x="148" y="196" width="26" height="32" rx="4" fill="#FFFFFF"/>
+    <rect x="148" y="196" width="26" height="8" rx="2" fill="#CFD661"/>
+    <rect x="153" y="209" width="16" height="3" rx="1.5" fill="#94A3B8"/>
+    <rect x="153" y="215" width="12" height="3" rx="1.5" fill="#CBD5E1"/>
+    <!-- Neck -->
+    <rect x="106" y="138" width="28" height="34" rx="12" fill="#DFA882"/>
+    <ellipse cx="120" cy="145" rx="14" ry="8" fill="#C9906A" opacity="0.5"/>
+    <!-- Face -->
+    <ellipse cx="120" cy="108" rx="36" ry="42" fill="#E8B692"/>
+    <!-- Ears -->
+    <circle cx="84" cy="112" r="7" fill="#DFA882"/>
+    <circle cx="156" cy="112" r="7" fill="#DFA882"/>
+    <!-- Hair front / parted frame -->
+    <path d="M82 104 C82 64 98 50 124 50 C148 50 160 66 158 104 C150 84 138 74 120 72 C102 74 90 84 82 104 Z" fill="#2A2422"/>
+    <!-- Subtle eyeglasses -->
+    <rect x="92" y="99" width="23" height="15" rx="6" fill="none" stroke="#324E90" stroke-width="2.2"/>
+    <rect x="125" y="99" width="23" height="15" rx="6" fill="none" stroke="#324E90" stroke-width="2.2"/>
+    <line x1="115" y1="106" x2="125" y2="106" stroke="#324E90" stroke-width="2"/>
+    <!-- Eyes -->
+    <circle cx="104" cy="107" r="3" fill="#1F2937"/>
+    <circle cx="136" cy="107" r="3" fill="#1F2937"/>
+    <!-- Warm smile -->
+    <path d="M108 128 Q120 137 132 128" stroke="#9A5B47" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- Subtle medical badge top-right -->
+    <circle cx="204" cy="36" r="18" fill="#324E90"/>
+    <path d="M200 28h8v4h4v8h-4v4h-8v-4h-4v-8h4z" fill="#CFD661"/>
+  </g>
+</svg>

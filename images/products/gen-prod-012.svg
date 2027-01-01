@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  
+  <defs>
+    <linearGradient id="nb-foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F5F9"/><stop offset="50%" stop-color="#D7DFE8"/><stop offset="100%" stop-color="#BAC5D4"/>
+    </linearGradient>
+    <radialGradient id="redtab" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F06B6B"/><stop offset="60%" stop-color="#C92A2A"/><stop offset="100%" stop-color="#8A1A1A"/>
+    </radialGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1E2D4F" stop-opacity="0.18"/><stop offset="100%" stop-color="#1E2D4F" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="336" rx="134" ry="14" fill="url(#sh)"/>
+  <rect x="64" y="106" width="166" height="206" rx="4" fill="#FFFFFF"/>
+  <path d="M230 106 L264 90 L264 296 L230 312 Z" fill="#C92A2A"/>
+  <path d="M64 106 L98 90 L264 90 L230 106 Z" fill="#E04343"/>
+  <rect x="64" y="106" width="166" height="12" fill="#C92A2A"/>
+  <rect x="64" y="142" width="166" height="32" fill="#324E90"/>
+  <text x="147" y="163" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">B-COMPLEX FORTE</text>
+  <text x="147" y="218" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="800" fill="#C92A2A">B12</text>
+  <text x="147" y="242" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="600" fill="#4A5568">Nerve Health • 30 Tabs</text>
+  <g transform="rotate(7 272 238)">
+    <rect x="208" y="156" width="128" height="172" rx="12" fill="url(#nb-foil)"/>
+    <circle cx="236" cy="186" r="13" fill="url(#redtab)"/><circle cx="272" cy="186" r="13" fill="url(#redtab)"/><circle cx="308" cy="186" r="13" fill="url(#redtab)"/>
+    <circle cx="236" cy="222" r="13" fill="url(#redtab)"/><circle cx="272" cy="222" r="13" fill="url(#redtab)"/><circle cx="308" cy="222" r="13" fill="url(#redtab)"/>
+    <circle cx="236" cy="258" r="13" fill="url(#redtab)"/><circle cx="272" cy="258" r="13" fill="url(#redtab)"/><circle cx="308" cy="258" r="13" fill="url(#redtab)"/>
+    <circle cx="236" cy="294" r="13" fill="url(#redtab)"/><circle cx="272" cy="294" r="13" fill="url(#redtab)"/><circle cx="308" cy="294" r="13" fill="url(#redtab)"/>
+  </g>
+
+</svg>

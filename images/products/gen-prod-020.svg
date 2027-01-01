@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  
+  <defs>
+    <linearGradient id="cr-jar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E2EAF2"/><stop offset="30%" stop-color="#FFFFFF"/><stop offset="70%" stop-color="#F1F5F9"/><stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="cr-lid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#253B6E"/><stop offset="38%" stop-color="#4A6EB5"/><stop offset="100%" stop-color="#1E2D4F"/>
+    </linearGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1E2D4F" stop-opacity="0.18"/><stop offset="100%" stop-color="#1E2D4F" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="316" rx="134" ry="18" fill="url(#sh)"/>
+  <path d="M78 168 L322 168 Q326 286 286 306 Q200 322 114 306 Q74 286 78 168 Z" fill="url(#cr-jar)"/>
+  <rect x="66" y="122" width="268" height="48" rx="14" fill="url(#cr-lid)"/>
+  <ellipse cx="200" cy="126" rx="128" ry="14" fill="#5C7FC4" opacity="0.4"/>
+  <rect x="122" y="196" width="156" height="84" rx="14" fill="#E7F2F8"/>
+  <text x="200" y="229" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16" font-weight="800" fill="#324E90">SOFT CREAM</text>
+  <text x="200" y="249" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#53A2C7">Light Moisturiser • Vitamin E</text>
+  <text x="200" y="268" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#324E90">200 ml</text>
+
+</svg>

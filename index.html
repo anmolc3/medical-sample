@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="en" style="--mobile-dock-height: 90px; --color-primary: #CFD661; --color-primary-black: #1E2D4F; --color-action-green: #324E90; --color-action-green-hover: #253B6E; --color-heading: #16233F; --color-body: #4A5568; --color-bg: #FFFFFF; --color-bg-secondary: #F4F7FB; --color-border: transparent; --color-light-yellow: #FBFDD8; --color-light-green: #E8F3F8; --color-success: #324E90; --color-error: #DC2626; --font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Pharmacy — Public Disclosure &amp; Weekly Stock (UP FSDA Demo)</title>
+<link rel="icon" type="image/svg+xml" href="images/your-pharmacy-logo.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="interactions.css">
+</head>
+<body class="bg-white text-[#101828] antialiased">
+<div id="top"></div>
+<div id="root">
+      <div class="min-h-screen flex flex-col bg-white text-[#111111]">
+        <header class="hidden md:block sticky top-0 z-30 border-b border-[#EAEAEA]/80" style="background: linear-gradient(180deg, #FBFDD8 0%, #FFFFFF 100%);">
+          <div class="app-container grid h-[76px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6">
+            <a class="flex items-center gap-3 shrink-0" href="#top">
+              <img alt="Your Pharmacy" class="h-10 w-10 lg:h-[44px] lg:w-[44px] shrink-0 rounded-xl object-cover" src="images/your-pharmacy-logo.svg">
+              <div>
+                <span class="block text-[20px] font-bold leading-[1.2] tracking-[-0.35px] text-[#171717]">Your Pharmacy</span>
+                <span class="hidden lg:block text-[14px] font-medium leading-[1.2] text-[#525252]">Meerut</span>
+              </div>
+            </a>
+            <div class="relative w-full min-w-0 ">
+              <form class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-[20px] w-[20px] text-[#111111]"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><div class="pointer-events-none absolute inset-y-0 left-[46px] right-12 flex items-center gap-1 overflow-hidden text-[15px] font-normal text-[#525252]">
+                  <span class="shrink-0">Search</span>
+                  <div class="relative h-6 flex-1 overflow-hidden">
+                    <span class="block leading-6 truncate transition-[transform,opacity] duration-300 ease-out animate-[slideUpFade_300ms_ease-out]">"Dolo 650"</span>
+                  </div>
+                </div><input aria-label="Search medicines, wellness and healthcare products" class="h-[48px] w-full rounded-full border border-[#EAEAEA] bg-white pl-[46px] pr-12 text-[16px] font-normal text-[#111111] focus:border-[#111111] focus:outline-none transition-colors border-[#EAEAEA]" type="text" autocomplete="off"><button type="button" aria-label="Voice search" class="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full text-[#111111] hover:bg-[#FFF7D6] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic h-[19px] w-[19px]"><path d="M12 19v3"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><rect x="9" y="2" width="6" height="13" rx="3"></rect></svg></button></form>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <a class="hidden lg:inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2.5 text-[14px] font-semibold text-[#171717] hover:bg-[#FFF7D6] transition-colors" href="#stock-list">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-[#08783E]"><path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path></svg>
+                <span>Stock list</span>
+              </a>
+              <a class="inline-flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-[14px] font-semibold text-[#171717] hover:bg-[#FFF7D6] transition-colors" href="#counter-qr">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-[#08783E]"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>
+                <span>Counter QR</span>
+              </a>
+              <a class="inline-flex items-center gap-2 rounded-xl bg-[#08783E] px-4 py-2.5 text-[14px] font-bold text-white hover:bg-[#065F31] transition-colors" href="#disclosure">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                <span>Licence Info</span>
+              </a>
+            </div>
+          </div>
+        </header>
+        <div class="md:hidden pt-[env(safe-area-inset-top,0px)]" style="background: linear-gradient(180deg, #FBFDD8 0%, #F4F9FC 55%, #FFFFFF 100%);">
+          <div class="flex h-[58px] items-center justify-between gap-2 px-4">
+            <a class="flex items-center gap-3 min-w-0 flex-1" href="#top">
+              <img alt="Your Pharmacy" class="h-[38px] w-[38px] shrink-0 rounded-[11px] object-cover" src="images/your-pharmacy-logo.svg">
+              <div class="min-w-0 flex-1">
+                <span class="block text-[17px] font-bold leading-[1.25] tracking-[-0.35px] text-[#111111] truncate">Your Pharmacy</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="md:hidden sticky top-0 z-30 border-b border-[#EAEAEA]/80 bg-white px-4 pb-3 pt-[calc(6px+env(safe-area-inset-top,0px))]">
+          <div class="relative w-full min-w-0 ">
+            <form class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-[20px] w-[20px] text-[#111111]"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><div class="pointer-events-none absolute inset-y-0 left-[46px] right-12 flex items-center gap-1 overflow-hidden text-[15px] font-normal text-[#525252]">
+                <span class="shrink-0">Search</span>
+                <div class="relative h-6 flex-1 overflow-hidden">
+                  <span class="block leading-6 truncate transition-[transform,opacity] duration-300 ease-out animate-[slideUpFade_300ms_ease-out]">"Dolo 650"</span>
+                </div>
+              </div><input aria-label="Search medicines, wellness and healthcare products" class="h-[48px] w-full rounded-full border border-[#EAEAEA] bg-white pl-[46px] pr-12 text-[16px] font-normal text-[#111111] focus:border-[#111111] focus:outline-none transition-colors border-[#EAEAEA]" type="text" autocomplete="off"><button type="button" aria-label="Voice search" class="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full text-[#111111] hover:bg-[#FFF7D6] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic h-[19px] w-[19px]"><path d="M12 19v3"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><rect x="9" y="2" width="6" height="13" rx="3"></rect></svg></button></form>
+          </div>
+        </div>
+        <main class="flex-1">
+          <div class="app-container pt-3 pb-[calc(var(--mobile-nav-height)+16px)] md:py-6">
+            <div class="space-y-3 md:space-y-6">
+              <section aria-label="Promotional Pharmacy Banner" class="relative overflow-hidden rounded-[20px] lg:rounded-[24px]" style="background: linear-gradient(110deg, #FBFDD8 0%, #E7F2F7 58%, #CFE3F0 100%);">
+                <div class="hidden md:flex items-center justify-between min-h-[240px] lg:h-[clamp(220px,18vw,280px)] relative">
+                  <div class="z-10 w-[55%] lg:w-[50%] pl-6 lg:pl-12 pr-4 py-6">
+                    <h1 class="text-[28px] lg:text-[clamp(34px,3vw,44px)] font-bold leading-[1.16] tracking-[-0.35px] lg:tracking-[-0.8px] text-[#171717]">Your neighbourhood pharmacy</h1>
+                    <p class="mt-2.5 text-[15px] lg:text-[16px] font-normal leading-[1.5] text-[#525252]">Public licence, pharmacist &amp; weekly medicine stock disclosure · No login required.</p>
+                    <div class="mt-4 lg:mt-5 flex flex-wrap items-center gap-2.5 lg:gap-3">
+                      <a class="rounded-full bg-[#08783E] px-5 lg:px-6 py-2.5 lg:py-3 text-[14px] font-semibold text-white hover:bg-[#065F31] transition-colors whitespace-nowrap" href="#stock-list">Weekly stock list →</a>
+                      <a class="rounded-full border border-[#171717]/15 bg-white px-4 lg:px-5 py-2.5 lg:py-3 text-[14px] font-semibold text-[#171717] hover:bg-[#FFF7D6] transition-colors whitespace-nowrap" href="#disclosure">Licence &amp; pharmacist</a>
+                    </div>
+                  </div>
+                  <div class="h-full w-[45%] lg:w-[50%] shrink-0 flex items-center justify-end pr-6 lg:pr-10 py-2">
+                    <img alt="Your Pharmacy healthcare essentials composition" width="720" height="280" class="h-[210px] lg:h-full w-full object-contain object-right" src="images/pharmacy-hero-desktop.png" style="opacity: 1; filter: none; mix-blend-mode: normal;">
+                  </div>
+                </div>
+                <div class="flex md:hidden items-center justify-between min-h-[172px] px-4 py-4 gap-2">
+                  <div class="z-10 w-[55%] min-w-0">
+                    <h1 class="text-[22px] font-bold leading-[1.25] tracking-[-0.35px] text-[#111111]">Your Local<br>Pharmacy</h1>
+                    <p class="mt-1.5 text-[13px] font-normal leading-[1.5] text-[#525252]">Public licence, pharmacist &amp; weekly stock disclosure.</p>
+                    <div class="mt-3.5"><a class="inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#08783E] px-4 py-2 text-[14px] font-semibold text-white whitespace-nowrap active:bg-[#065F31]" href="#stock-list">Weekly Stock →</a></div>
+                  </div>
+                  <div class="w-[45%] h-[152px] shrink-0 flex items-center justify-end">
+                    <img alt="Your Pharmacy yellow healthcare shopping bag and essentials" width="220" height="220" class="h-full w-full object-contain object-right" src="images/pharmacy-hero-transparent.png" style="opacity: 1; filter: none; mix-blend-mode: normal;">
+                  </div>
+                </div>
+              </section>
+              <section id="pharmacist" aria-label="Pharmacist and Stock Information">
+                <button type="button" class="flex min-h-[76px] w-full items-center justify-between gap-3 rounded-[16px] bg-white p-[12px] text-left transition-colors hover:bg-[#F2F6FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E]" style="box-shadow: 0 2px 12px rgba(50, 78, 144, 0.08);">
+                  <div class="flex items-center gap-3 min-w-0 flex-1">
+                    <img src="images/pharmacist-photo.svg" alt="Dr. Priya Sharma, Appointed Registered Pharmacist (Demo Photo)" width="52" height="52" class="h-[52px] w-[52px] shrink-0 rounded-xl object-cover">
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[15px] lg:text-[16px] font-semibold leading-[1.3] text-[#171717] break-words">Dr. Priya Sharma <span class="text-[12px] font-medium text-[#525252]">(Appointed Pharmacist)</span></p>
+                      <div class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                        <span class="text-[12px] lg:text-[14px] font-normal leading-[1.4] text-[#525252]">B.Pharm · Reg. UPPC-REG-DEMO-00000</span>
+                        <span class="rounded-md bg-[#FFF5D6] px-2 py-0.5 text-[11px] font-semibold leading-none text-[#8A5A00]">Demo Photo</span>
+                        <span class="hidden lg:inline text-[13px] text-[#525252]">• Weekly Stock Updated: <strong>28 Dec 2026</strong></span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-0.5 text-[13px] lg:text-[14px] font-semibold text-[#08783E] shrink-0">
+                    <span>Details</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="m9 18 6-6-6-6"></path></svg>
+                  </span>
+                </button>
+              </section>
+            </div>
+            <div class="mt-[18px] md:mt-8">
+              <section aria-label="Shop by Category">
+                <div class="mb-3 flex items-center justify-between gap-2">
+                  <h2 class="text-[19px] lg:text-[24px] font-bold leading-[1.25] tracking-[-0.35px] text-[#171717]">Shop by Category</h2>
+                  <a class="inline-flex items-center gap-0.5 text-[14px] lg:text-[15px] font-semibold text-[#08783E] hover:text-[#065F31] shrink-0" href="#stock-list">
+                    <span>View All</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4"><path d="m9 18 6-6-6-6"></path></svg>
+                  </a>
+                </div>
+                <div class="category-grid">
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Everyday Essentials" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(232, 248, 236);">
+                      <img alt="Medicines" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/medicines.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">Medicines</span>
+                  </a>
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Vitamins" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(255, 245, 220);">
+                      <img alt="Vitamins" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/vitamins.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">Vitamins</span>
+                  </a>
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Personal Care" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(229, 247, 241);">
+                      <img alt="Personal Care" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/personal-care.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">Personal Care</span>
+                  </a>
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Baby Care" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(234, 242, 255);">
+                      <img alt="Baby Care" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/baby-care.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">Baby Care</span>
+                  </a>
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Health Devices" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(228, 246, 252);">
+                      <img alt="Diabetes" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/diabetes.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">Diabetes</span>
+                  </a>
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Personal Care" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(253, 236, 242);">
+                      <img alt="Skin Care" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/skin-care.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">Skin Care</span>
+                  </a>
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Health Devices" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(239, 241, 248);">
+                      <img alt="Devices" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/devices.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">Devices</span>
+                  </a>
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Vitamins" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(232, 247, 233);">
+                      <img alt="Ayurveda" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/ayurveda.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">Ayurveda</span>
+                  </a>
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Everyday Essentials" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(255, 240, 236);">
+                      <img alt="First Aid" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/first-aid.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">First Aid</span>
+                  </a>
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Personal Care" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(231, 246, 255);">
+                      <img alt="Oral Care" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/oral-care.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">Oral Care</span>
+                  </a>
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Baby Care" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(241, 237, 255);">
+                      <img alt="Elderly Care" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/elderly-care.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">Elderly Care</span>
+                  </a>
+                  <a class="category-tile group flex min-h-[44px] min-w-0 flex-col items-center text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08783E] focus-visible:ring-offset-2 rounded-[18px]" data-filter-cat="Vitamins" href="#stock-list">
+                    <div class="flex aspect-square w-full items-center justify-center rounded-[18px] p-0.5 overflow-hidden" style="background-color: rgb(230, 248, 242);">
+                      <img alt="Nutrition" width="160" height="160" class="category-tile-img h-full w-full scale-[1.05] object-contain object-center" src="images/categories/nutrition.webp" style="object-position: center center;">
+                    </div>
+                    <span lang="en" class="mt-2 text-[12px] lg:text-[14px] font-semibold leading-[1.35] text-[#111111] text-center break-words group-hover:text-[#08783E]">Nutrition</span>
+                  </a>
+                </div>
+              </section>
+            </div>
+            <div class="mt-6 md:mt-8 space-y-6 md:space-y-8 lg:space-y-9">
+              <section>
+                <div class="mb-3 lg:mb-4 flex items-center justify-between gap-2">
+                  <h2 class="text-[19px] lg:text-[24px] font-bold leading-[1.25] tracking-[-0.35px] text-[#171717] truncate">Everyday Essentials</h2>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <a class="inline-flex items-center gap-0.5 text-[14px] lg:text-[15px] font-semibold text-[#08783E] hover:text-[#065F31] shrink-0" data-filter-cat="Everyday Essentials" href="#stock-list">View All <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4"><path d="m9 18 6-6-6-6"></path></svg></a>
+                  </div>
+                </div>
+                <div class="flex gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar snap-x snap-proximity overscroll-x-contain pb-1 md:grid md:grid-cols-4 md:gap-3.5 md:overflow-visible lg:desktop-product-grid">
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-001">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Paracetamol 650mg tablet strip and box" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-001.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">11% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-001">Dolo 650mg Tablet</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Strip of 15 Tablets</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹31</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹35</p>
+                        </div>
+                        <a href="#row-prod-001" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-002">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Oral rehydration salts sachet" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-002.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">8% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-002">Electral ORS Powder</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Sachet of 21.8 g</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹22</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹24</p>
+                        </div>
+                        <a href="#row-prod-002" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-003">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Antacid oral suspension bottle" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-003.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">12% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-003">Digene Antacid Gel Mint</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Bottle of 200 ml</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹145</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹165</p>
+                        </div>
+                        <a href="#row-prod-003" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-036">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Washproof adhesive bandages box" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-036.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">14% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-036">Band-Aid Washproof Adhesive Bandages</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Box of 100 Strips</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹159</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹185</p>
+                        </div>
+                        <a href="#row-prod-036" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-037">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Povidone-iodine antiseptic solution bottle" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-037.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">12% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-037">Betadine 10% Povidone-Iodine Solution</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Bottle of 100 ml</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹121</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹138</p>
+                        </div>
+                        <a href="#row-prod-037" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-038">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Topical pain relief spray can" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-038.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">15% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-038">Volini Pain Relief Spray</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Can of 60 g</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹204</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹240</p>
+                        </div>
+                        <a href="#row-prod-038" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </section>
+              <section>
+                <div class="mb-3 lg:mb-4 flex items-center justify-between gap-2">
+                  <h2 class="text-[19px] lg:text-[24px] font-bold leading-[1.25] tracking-[-0.35px] text-[#171717] truncate">Health Devices</h2>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <a class="inline-flex items-center gap-0.5 text-[14px] lg:text-[15px] font-semibold text-[#08783E] hover:text-[#065F31] shrink-0" data-filter-cat="Health Devices" href="#stock-list">View All <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4"><path d="m9 18 6-6-6-6"></path></svg></a>
+                  </div>
+                </div>
+                <div class="flex gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar snap-x snap-proximity overscroll-x-contain pb-1 md:grid md:grid-cols-4 md:gap-3.5 md:overflow-visible lg:desktop-product-grid">
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-024">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Blood glucose test strips vial and strip" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-024.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">14% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-024">Accu-Chek Active Blood Glucose Test Strips</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Box of 50 Strips</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹899</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹1,049</p>
+                        </div>
+                        <a href="#row-prod-024" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-025">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Digital blood glucose monitor kit" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-025.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">17% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-025">OneTouch Select Plus Simple Glucometer</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">1 Meter + 10 Strips + Lancing Device</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹949</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹1,145</p>
+                        </div>
+                        <a href="#row-prod-025" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#FBFDD8;color:#324E90;">Limited</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-026">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Low-calorie sweetener dispenser" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-026.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">10% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-026">Sugar Free Gold Pellets</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Dispenser of 500 Pellets</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹279</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹310</p>
+                        </div>
+                        <a href="#row-prod-026" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-030">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Automatic upper-arm blood pressure monitor" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-030.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">20% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-030">Omron HEM-7120 Automatic BP Monitor</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">1 Unit + Medium Cuff</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹1,999</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹2,490</p>
+                        </div>
+                        <a href="#row-prod-030" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-031">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Digital clinical thermometer" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-031.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">25% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-031">Dr. Morepen Digital Thermometer MT-101</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">1 Unit</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹149</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹199</p>
+                        </div>
+                        <a href="#row-prod-031" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-032">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Fingertip pulse oximeter" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-032.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">30% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-032">BPL Smart Oxy Fingertip Pulse Oximeter</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">1 Unit + Batteries</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹1,299</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹1,850</p>
+                        </div>
+                        <a href="#row-prod-032" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#FBFDD8;color:#324E90;">Limited</a>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </section>
+              <section aria-label="Prescription and Pharmacist Verification Information" class="rounded-2xl border border-[#08783E]/15 bg-[#E8F8EC] p-3.5 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#08783E] border border-[#08783E]/15">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check h-5 w-5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                  </div>
+                  <div>
+                    <h3 class="text-[14px] md:text-[17px] font-bold text-[#111111]">Public Disclosure &amp; UP FSDA Circular No. FSDA/OC/2026-27/3208</h3>
+                    <p class="mt-0.5 text-[12px] md:text-[13px] font-medium text-[#475569]">Mandatory public transparency page (effective 1 Nov 2026). Strictly for public disclosure — no login, app download, cart, or online sale required.</p>
+                  </div>
+                </div>
+                <div class="shrink-0"><a class="inline-flex items-center gap-1.5 rounded-xl bg-[#08783E] px-4 py-2 text-[12px] md:text-[13px] font-bold text-white hover:bg-[#065F31] transition-colors" href="#disclosure"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>View Disclosures</a></div>
+              </section>
+              <section>
+                <div class="mb-3 lg:mb-4 flex items-center justify-between gap-2">
+                  <h2 class="text-[19px] lg:text-[24px] font-bold leading-[1.25] tracking-[-0.35px] text-[#171717] truncate">Personal Care</h2>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <a class="inline-flex items-center gap-0.5 text-[14px] lg:text-[15px] font-semibold text-[#08783E] hover:text-[#065F31] shrink-0" data-filter-cat="Personal Care" href="#stock-list">View All <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4"><path d="m9 18 6-6-6-6"></path></svg></a>
+                  </div>
+                </div>
+                <div class="flex gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar snap-x snap-proximity overscroll-x-contain pb-1 md:grid md:grid-cols-4 md:gap-3.5 md:overflow-visible lg:desktop-product-grid">
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-017">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Antiseptic disinfectant liquid bottle" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-017.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">15% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-017">Dettol Antiseptic Disinfectant Liquid</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Bottle of 550 ml</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹208</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹245</p>
+                        </div>
+                        <a href="#row-prod-017" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-018">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Liquid handwash pump bottle" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-018.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">17% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-018">Savlon Moisture Shield Handwash</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Pump Bottle 500 ml</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹129</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹155</p>
+                        </div>
+                        <a href="#row-prod-018" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-019">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Sanitary hygiene pads pack" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-019.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">15% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-019">Whisper Ultra Clean XL+ Pads</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Pack of 30 Pads</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹306</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹360</p>
+                        </div>
+                        <a href="#row-prod-019" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-020">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Light moisturizing cream jar" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-020.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">17% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-020">Nivea Soft Light Moisturising Cream</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Jar of 200 ml</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹269</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹325</p>
+                        </div>
+                        <a href="#row-prod-020" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-027">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Gentle hydrating skin cleanser bottle" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-027.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">12% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-027">Cetaphil Gentle Skin Cleanser</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Bottle of 250 ml</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹549</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹625</p>
+                        </div>
+                        <a href="#row-prod-027" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-028">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Broad-spectrum SPF 50 sunscreen tube" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-028.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">10% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-028">Minimalist SPF 50 Sunscreen</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Tube of 50 g</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹359</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹399</p>
+                        </div>
+                        <a href="#row-prod-028" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </section>
+              <section>
+                <div class="mb-3 lg:mb-4 flex items-center justify-between gap-2">
+                  <h2 class="text-[19px] lg:text-[24px] font-bold leading-[1.25] tracking-[-0.35px] text-[#171717] truncate">Baby Care</h2>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <a class="inline-flex items-center gap-0.5 text-[14px] lg:text-[15px] font-semibold text-[#08783E] hover:text-[#065F31] shrink-0" data-filter-cat="Baby Care" href="#stock-list">View All <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4"><path d="m9 18 6-6-6-6"></path></svg></a>
+                  </div>
+                </div>
+                <div class="flex gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar snap-x snap-proximity overscroll-x-contain pb-1 md:grid md:grid-cols-4 md:gap-3.5 md:overflow-visible lg:desktop-product-grid">
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-021">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Baby diaper pants pack" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-021.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">17% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-021">Pampers Active Baby Pants (Large)</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Pack of 44 Pants (9–14 kg)</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹749</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹899</p>
+                        </div>
+                        <a href="#row-prod-021" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-022">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Gentle baby cleansing wipes pack" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-022.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">20% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-022">Himalaya Gentle Baby Wipes</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Pack of 72 Wipes</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹152</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹190</p>
+                        </div>
+                        <a href="#row-prod-022" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-023">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Extra soft baby wash bottle" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-023.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">10% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-023">Sebamed Baby Wash Extra Soft</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Bottle of 200 ml</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹549</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹610</p>
+                        </div>
+                        <a href="#row-prod-023" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-041">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Adult incontinence diaper pants pack" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-041.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">15% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-041">Friends Classic Adult Diaper Pants (L)</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Pack of 10 Pants</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹445</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹525</p>
+                        </div>
+                        <a href="#row-prod-041" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#FBFDD8;color:#324E90;">Limited</a>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </section>
+              <section>
+                <div class="mb-3 lg:mb-4 flex items-center justify-between gap-2">
+                  <h2 class="text-[19px] lg:text-[24px] font-bold leading-[1.25] tracking-[-0.35px] text-[#171717] truncate">Vitamins</h2>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <a class="inline-flex items-center gap-0.5 text-[14px] lg:text-[15px] font-semibold text-[#08783E] hover:text-[#065F31] shrink-0" data-filter-cat="Vitamins" href="#stock-list">View All <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4"><path d="m9 18 6-6-6-6"></path></svg></a>
+                  </div>
+                </div>
+                <div class="flex gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar snap-x snap-proximity overscroll-x-contain pb-1 md:grid md:grid-cols-4 md:gap-3.5 md:overflow-visible lg:desktop-product-grid">
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-011">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Daily multivitamin supplement bottle" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-011.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">16% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-011">Supradyn Daily Multivitamin</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Strip of 15 Tablets</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹54</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹64</p>
+                        </div>
+                        <a href="#row-prod-011" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-012">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Vitamin B-Complex tablet strip" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-012.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">13% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-012">Neurobion Forte Tablet</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Strip of 30 Tablets</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹39</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹45</p>
+                        </div>
+                        <a href="#row-prod-012" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-013">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Calcium and Vitamin D3 supplement" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-013.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">15% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-013">Shelcal 500 Calcium + Vitamin D3</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Strip of 15 Tablets</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹122</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹144</p>
+                        </div>
+                        <a href="#row-prod-013" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-014">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Cod liver oil softgel capsules bottle" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-014.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">15% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-014">SevenSeas Original Cod Liver Oil</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Bottle of 100 Capsules</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹299</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹350</p>
+                        </div>
+                        <a href="#row-prod-014" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-015">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Vitamin C chewable tablet strip" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-015.jpg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">14% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-015">Limcee Vitamin C 500mg Chewable</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Strip of 15 Tablets</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹24</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹28</p>
+                        </div>
+                        <a href="#row-prod-015" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="w-[calc((100%-10px)/2)] shrink-0 snap-start sm:w-[clamp(150px,31vw,190px)] md:w-auto md:min-w-0">
+                    <article class="desktop-product-card group flex h-full flex-col justify-between rounded-[16px] border border-[#EAEAEA] bg-white p-[10px] md:p-3 lg:p-[14px]">
+                      <div>
+                        <div class="relative">
+                          <a class="block" href="#row-prod-016">
+                            <div class="relative flex items-center justify-center rounded-xl bg-white p-2 overflow-hidden h-[116px] sm:h-[124px] md:h-[156px] lg:h-[164px] w-full">
+                              <img alt="Multivitamin and zinc syrup bottle" width="240" height="240" class="desktop-product-img h-full w-full object-contain transition-transform duration-180 ease-out" src="images/products/gen-prod-016.svg">
+                            </div>
+                          </a>
+                          <span class="absolute top-1.5 left-1.5 rounded-md bg-[#08783E] px-1.5 py-0.5 text-[10px] font-semibold text-white">14% OFF</span>
+                          
+                        </div>
+                        <a class="mt-2 block text-[14px] lg:text-[15px] font-semibold leading-[1.35] tracking-[-0.15px] text-[#171717] hover:text-[#08783E] line-clamp-2 min-h-[38px] lg:min-h-[41px]" href="#row-prod-016">Zincovit Multivitamin Syrup</a>
+                        <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal leading-[1.4] text-[#525252] truncate">Bottle of 200 ml</p>
+                      </div>
+                      <div class="mt-2.5 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="min-w-0">
+                          <p class="text-[17px] lg:text-[18px] font-bold leading-none text-[#171717]">₹125</p>
+                          <p class="mt-0.5 text-[12px] lg:text-[13px] font-normal text-[#737373] line-through">₹145</p>
+                        </div>
+                        <a href="#row-prod-016" class="inline-flex h-[32px] lg:h-[34px] items-center justify-center rounded-full px-3 text-[12px] lg:text-[13px] font-semibold whitespace-nowrap transition-colors" style="background:#E7F2F8;color:#324E90;">In Stock</a>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </section>
+              <section id="stock-list" aria-label="Weekly Medicine Stock List and Pricing Disclosure" class="hz-disclosure-card">
+                <div class="hz-stock-header">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 class="text-[20px] md:text-[24px] font-bold tracking-tight text-[#111111]">Weekly Medicine Stock List</h2>
+                      <span class="hz-updated-badge">Last Updated: 28 Dec 2026</span>
+                    </div>
+                    <p class="mt-1 text-[13px] font-medium text-[#475569]">Updated at least once every week · Includes PTR (Price to Retailer) &amp; PTC (Price to Consumer) columns required for hospital &amp; in-patient pharmacies.</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button type="button" onclick="window.print()" class="hz-action-pill-light">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>
+                      <span>Print List</span>
+                    </button>
+                    <a href="qr-standee.html" class="hz-action-pill">QR</a>
+                  </div>
+                </div>
+
+                <div class="hz-table-controls">
+                  <input id="hz-stock-search" type="search" placeholder="Filter by brand name, generic/salt composition, or manufacturer..." class="hz-table-search" aria-label="Filter weekly medicine stock list">
+                  <select id="hz-stock-cat" class="hz-table-select" aria-label="Filter by category">
+                    <option value="All">All Categories (28)</option>
+                    <option value="Everyday Essentials">Everyday Essentials (6)</option>
+                    <option value="Health Devices">Health Devices (6)</option>
+                    <option value="Personal Care">Personal Care (6)</option>
+                    <option value="Baby Care">Baby Care (4)</option>
+                    <option value="Vitamins">Vitamins (6)</option>
+                  </select>
+                </div>
+
+                <div class="hz-table-wrap">
+                  <table class="hz-stock-table">
+                    <thead>
+                      <tr>
+                        <th>Brand Name</th>
+                        <th>Generic / Salt Composition</th>
+                        <th>Manufacturer</th>
+                        <th>Pack Size</th>
+                        <th class="hz-num">PTR* (Purchase)</th>
+                        <th class="hz-num">PTC* (Sale Rate)</th>
+                        <th class="hz-num">MRP</th>
+                        <th>Stock</th>
+                      </tr>
+                    </thead>
+                    <tbody id="hz-stock-tbody">
+                      <tr id="row-prod-001" data-cat="Everyday Essentials" data-search="dolo 650mg tablet paracetamol (650 mg) micro labs ltd. everyday essentials"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Dolo 650mg Tablet</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Everyday Essentials</div></td><td>Paracetamol (650 mg)</td><td>Micro Labs Ltd.</td><td class="whitespace-nowrap">Strip of 15 Tablets</td><td class="hz-num whitespace-nowrap">₹22.40</td><td class="hz-num hz-ptc whitespace-nowrap">₹31.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹35.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-002" data-cat="Everyday Essentials" data-search="electral ors powder sodium chloride + potassium chloride + sodium citrate + dextrose fdc ltd. everyday essentials"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Electral ORS Powder</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Everyday Essentials</div></td><td>Sodium Chloride + Potassium Chloride + Sodium Citrate + Dextrose</td><td>FDC Ltd.</td><td class="whitespace-nowrap">Sachet of 21.8 g</td><td class="hz-num whitespace-nowrap">₹15.80</td><td class="hz-num hz-ptc whitespace-nowrap">₹22.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹24.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-003" data-cat="Everyday Essentials" data-search="digene antacid gel mint dried aluminium hydroxide + magnesium hydroxide + simethicone abbott healthcare pvt. ltd. everyday essentials"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Digene Antacid Gel Mint</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Everyday Essentials</div></td><td>Dried Aluminium Hydroxide + Magnesium Hydroxide + Simethicone</td><td>Abbott Healthcare Pvt. Ltd.</td><td class="whitespace-nowrap">Bottle of 200 ml</td><td class="hz-num whitespace-nowrap">₹108.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹145.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹165.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-036" data-cat="Everyday Essentials" data-search="band-aid washproof adhesive bandages medicated adhesive strip (benzalkonium chloride) jntl consumer health (india) everyday essentials"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Band-Aid Washproof Adhesive Bandages</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Everyday Essentials</div></td><td>Medicated Adhesive Strip (Benzalkonium Chloride)</td><td>JNTL Consumer Health (India)</td><td class="whitespace-nowrap">Box of 100 Strips</td><td class="hz-num whitespace-nowrap">₹118.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹159.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹185.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-037" data-cat="Everyday Essentials" data-search="betadine 10% povidone-iodine solution povidone-iodine ip 10% w/v win-medicare pvt. ltd. everyday essentials"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Betadine 10% Povidone-Iodine Solution</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Everyday Essentials</div></td><td>Povidone-Iodine IP 10% w/v</td><td>Win-Medicare Pvt. Ltd.</td><td class="whitespace-nowrap">Bottle of 100 ml</td><td class="hz-num whitespace-nowrap">₹89.50</td><td class="hz-num hz-ptc whitespace-nowrap">₹121.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹138.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-038" data-cat="Everyday Essentials" data-search="volini pain relief spray diclofenac diethylamine + linseed oil + methyl salicylate + menthol sun pharma laboratories ltd. everyday essentials"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Volini Pain Relief Spray</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Everyday Essentials</div></td><td>Diclofenac Diethylamine + Linseed Oil + Methyl Salicylate + Menthol</td><td>Sun Pharma Laboratories Ltd.</td><td class="whitespace-nowrap">Can of 60 g</td><td class="hz-num whitespace-nowrap">₹152.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹204.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹240.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-024" data-cat="Health Devices" data-search="accu-chek active blood glucose test strips in-vitro diagnostic glucose test strips roche diabetes care india health devices"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Accu-Chek Active Blood Glucose Test Strips</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Health Devices</div></td><td>In-Vitro Diagnostic Glucose Test Strips</td><td>Roche Diabetes Care India</td><td class="whitespace-nowrap">Box of 50 Strips</td><td class="hz-num whitespace-nowrap">₹695.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹899.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹1,049.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-025" data-cat="Health Devices" data-search="onetouch select plus simple glucometer blood glucose monitoring device + 10 strips lifescan medical devices india health devices"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">OneTouch Select Plus Simple Glucometer</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Health Devices</div></td><td>Blood Glucose Monitoring Device + 10 Strips</td><td>LifeScan Medical Devices India</td><td class="whitespace-nowrap">1 Meter + 10 Strips</td><td class="hz-num whitespace-nowrap">₹740.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹949.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹1,145.00</td><td class="whitespace-nowrap"><span class="hz-stock-low">Limited</span></td></tr><tr id="row-prod-026" data-cat="Health Devices" data-search="sugar free gold pellets aspartame low-calorie sweetener zydus wellness ltd. health devices"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Sugar Free Gold Pellets</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Health Devices</div></td><td>Aspartame Low-Calorie Sweetener</td><td>Zydus Wellness Ltd.</td><td class="whitespace-nowrap">Dispenser of 500 Pellets</td><td class="hz-num whitespace-nowrap">₹214.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹279.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹310.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-030" data-cat="Health Devices" data-search="omron hem-7120 automatic bp monitor oscillometric automatic upper-arm bp monitor omron healthcare india health devices"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Omron HEM-7120 Automatic BP Monitor</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Health Devices</div></td><td>Oscillometric Automatic Upper-Arm BP Monitor</td><td>Omron Healthcare India</td><td class="whitespace-nowrap">1 Unit + Medium Cuff</td><td class="hz-num whitespace-nowrap">₹1,540.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹1,999.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹2,490.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-031" data-cat="Health Devices" data-search="dr. morepen digital thermometer mt-101 digital clinical thermometer (waterproof tip) morepen laboratories ltd. health devices"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Dr. Morepen Digital Thermometer MT-101</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Health Devices</div></td><td>Digital Clinical Thermometer (Waterproof Tip)</td><td>Morepen Laboratories Ltd.</td><td class="whitespace-nowrap">1 Unit</td><td class="hz-num whitespace-nowrap">₹102.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹149.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹199.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-032" data-cat="Health Devices" data-search="bpl smart oxy fingertip pulse oximeter led fingertip spo2 & pulse rate monitor bpl medical technologies health devices"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">BPL Smart Oxy Fingertip Pulse Oximeter</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Health Devices</div></td><td>LED Fingertip SpO2 & Pulse Rate Monitor</td><td>BPL Medical Technologies</td><td class="whitespace-nowrap">1 Unit + Batteries</td><td class="hz-num whitespace-nowrap">₹960.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹1,299.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹1,850.00</td><td class="whitespace-nowrap"><span class="hz-stock-low">Limited</span></td></tr><tr id="row-prod-017" data-cat="Personal Care" data-search="dettol antiseptic disinfectant liquid chloroxylenol ip 4.8% w/v reckitt benckiser (india) personal care"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Dettol Antiseptic Disinfectant Liquid</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Personal Care</div></td><td>Chloroxylenol IP 4.8% w/v</td><td>Reckitt Benckiser (India)</td><td class="whitespace-nowrap">Bottle of 550 ml</td><td class="hz-num whitespace-nowrap">₹158.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹208.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹245.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-018" data-cat="Personal Care" data-search="savlon moisture shield handwash gentle antibacterial liquid handwash itc ltd. personal care"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Savlon Moisture Shield Handwash</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Personal Care</div></td><td>Gentle Antibacterial Liquid Handwash</td><td>ITC Ltd.</td><td class="whitespace-nowrap">Pump Bottle 500 ml</td><td class="hz-num whitespace-nowrap">₹96.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹129.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹155.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-019" data-cat="Personal Care" data-search="whisper ultra clean xl+ pads disposable sanitary hygiene pads procter & gamble hygiene personal care"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Whisper Ultra Clean XL+ Pads</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Personal Care</div></td><td>Disposable Sanitary Hygiene Pads</td><td>Procter & Gamble Hygiene</td><td class="whitespace-nowrap">Pack of 30 Pads</td><td class="hz-num whitespace-nowrap">₹236.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹306.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹360.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-020" data-cat="Personal Care" data-search="nivea soft light moisturising cream jojoba oil + vitamin e emulsion nivea india pvt. ltd. personal care"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Nivea Soft Light Moisturising Cream</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Personal Care</div></td><td>Jojoba Oil + Vitamin E Emulsion</td><td>Nivea India Pvt. Ltd.</td><td class="whitespace-nowrap">Jar of 200 ml</td><td class="hz-num whitespace-nowrap">₹208.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹269.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹325.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-027" data-cat="Personal Care" data-search="cetaphil gentle skin cleanser niacinamide + panthenol + glycerin cleanser galderma india pvt. ltd. personal care"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Cetaphil Gentle Skin Cleanser</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Personal Care</div></td><td>Niacinamide + Panthenol + Glycerin Cleanser</td><td>Galderma India Pvt. Ltd.</td><td class="whitespace-nowrap">Bottle of 250 ml</td><td class="hz-num whitespace-nowrap">₹425.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹549.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹625.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-028" data-cat="Personal Care" data-search="minimalist spf 50 sunscreen multi-vitamin broad spectrum spf 50 pa++++ uprising science pvt. ltd. personal care"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Minimalist SPF 50 Sunscreen</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Personal Care</div></td><td>Multi-Vitamin Broad Spectrum SPF 50 PA++++</td><td>Uprising Science Pvt. Ltd.</td><td class="whitespace-nowrap">Tube of 50 g</td><td class="hz-num whitespace-nowrap">₹278.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹359.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹399.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-021" data-cat="Baby Care" data-search="pampers active baby pants (large) disposable baby diaper pants (9–14 kg) procter & gamble hygiene baby care"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Pampers Active Baby Pants (Large)</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Baby Care</div></td><td>Disposable Baby Diaper Pants (9–14 kg)</td><td>Procter & Gamble Hygiene</td><td class="whitespace-nowrap">Pack of 44 Pants</td><td class="hz-num whitespace-nowrap">₹585.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹749.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹899.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-022" data-cat="Baby Care" data-search="himalaya gentle baby wipes aloe vera + indian lotus baby wipes himalaya wellness company baby care"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Himalaya Gentle Baby Wipes</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Baby Care</div></td><td>Aloe Vera + Indian Lotus Baby Wipes</td><td>Himalaya Wellness Company</td><td class="whitespace-nowrap">Pack of 72 Wipes</td><td class="hz-num whitespace-nowrap">₹112.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹152.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹190.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-023" data-cat="Baby Care" data-search="sebamed baby wash extra soft ph 5.5 gentle baby cleansing wash usv pvt. ltd. (sebamed india) baby care"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Sebamed Baby Wash Extra Soft</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Baby Care</div></td><td>pH 5.5 Gentle Baby Cleansing Wash</td><td>USV Pvt. Ltd. (Sebamed India)</td><td class="whitespace-nowrap">Bottle of 200 ml</td><td class="hz-num whitespace-nowrap">₹432.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹549.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹610.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-041" data-cat="Baby Care" data-search="friends classic adult diaper pants (l) adult absorbent briefs (large) nobel hygiene pvt. ltd. baby care"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Friends Classic Adult Diaper Pants (L)</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Baby Care</div></td><td>Adult Absorbent Briefs (Large)</td><td>Nobel Hygiene Pvt. Ltd.</td><td class="whitespace-nowrap">Pack of 10 Pants</td><td class="hz-num whitespace-nowrap">₹340.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹445.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹525.00</td><td class="whitespace-nowrap"><span class="hz-stock-low">Limited</span></td></tr><tr id="row-prod-011" data-cat="Vitamins" data-search="supradyn daily multivitamin 12 vitamins + 5 minerals + 5 trace elements bayer zydus pharma vitamins"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Supradyn Daily Multivitamin</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Vitamins</div></td><td>12 Vitamins + 5 Minerals + 5 Trace Elements</td><td>Bayer Zydus Pharma</td><td class="whitespace-nowrap">Strip of 15 Tablets</td><td class="hz-num whitespace-nowrap">₹41.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹54.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹64.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-012" data-cat="Vitamins" data-search="neurobion forte tablet vitamin b1 + b2 + b3 + b5 + b6 + b12 procter & gamble health ltd. vitamins"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Neurobion Forte Tablet</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Vitamins</div></td><td>Vitamin B1 + B2 + B3 + B5 + B6 + B12</td><td>Procter & Gamble Health Ltd.</td><td class="whitespace-nowrap">Strip of 30 Tablets</td><td class="hz-num whitespace-nowrap">₹28.50</td><td class="hz-num hz-ptc whitespace-nowrap">₹39.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹45.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-013" data-cat="Vitamins" data-search="shelcal 500 calcium + vitamin d3 elemental calcium (500 mg) + vitamin d3 (250 iu) torrent pharmaceuticals ltd. vitamins"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Shelcal 500 Calcium + Vitamin D3</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Vitamins</div></td><td>Elemental Calcium (500 mg) + Vitamin D3 (250 IU)</td><td>Torrent Pharmaceuticals Ltd.</td><td class="whitespace-nowrap">Strip of 15 Tablets</td><td class="hz-num whitespace-nowrap">₹92.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹122.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹144.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-014" data-cat="Vitamins" data-search="sevenseas original cod liver oil omega-3 fatty acids + vitamin a + vitamin d procter & gamble health ltd. vitamins"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">SevenSeas Original Cod Liver Oil</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Vitamins</div></td><td>Omega-3 Fatty Acids + Vitamin A + Vitamin D</td><td>Procter & Gamble Health Ltd.</td><td class="whitespace-nowrap">Bottle of 100 Capsules</td><td class="hz-num whitespace-nowrap">₹228.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹299.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹350.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-015" data-cat="Vitamins" data-search="limcee vitamin c 500mg chewable ascorbic acid (500 mg) abbott healthcare pvt. ltd. vitamins"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Limcee Vitamin C 500mg Chewable</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Vitamins</div></td><td>Ascorbic Acid (500 mg)</td><td>Abbott Healthcare Pvt. Ltd.</td><td class="whitespace-nowrap">Strip of 15 Tablets</td><td class="hz-num whitespace-nowrap">₹17.50</td><td class="hz-num hz-ptc whitespace-nowrap">₹24.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹28.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr><tr id="row-prod-016" data-cat="Vitamins" data-search="zincovit multivitamin syrup multivitamins + minerals + zinc apex laboratories pvt. ltd. vitamins"><td class="hz-td-brand"><div style="font-weight:700;color:#1A2744;">Zincovit Multivitamin Syrup</div><div style="font-size:11px;color:#53A2C7;font-weight:600;">Vitamins</div></td><td>Multivitamins + Minerals + Zinc</td><td>Apex Laboratories Pvt. Ltd.</td><td class="whitespace-nowrap">Bottle of 200 ml</td><td class="hz-num whitespace-nowrap">₹96.00</td><td class="hz-num hz-ptc whitespace-nowrap">₹125.00</td><td class="hz-num whitespace-nowrap" style="color:#737373;">₹145.00</td><td class="whitespace-nowrap"><span class="hz-stock-ok">In Stock</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p id="hz-stock-empty" style="display:none;padding:18px 8px;text-align:center;font-size:13px;color:#525252;">No medicines match your filter.</p>
+
+                <p class="mt-3 text-[12px] leading-[1.5] text-[#475569]">
+                  <strong>*Pricing Transparency Note:</strong> PTR (Price to Retailer) &amp; PTC (Price to Consumer) columns are mandatory for hospital and in-patient pharmacies under UP FSDA Circular No. FSDA/OC/2026-27/3208. Standalone retail stores should confirm with their local District Drug Inspector whether PTR/PTC applies locally. Existing NPPA/DPCO price norms apply separately. All figures above are <em>demo placeholders</em>.
+                </p>
+              </section>
+
+              <section id="counter-qr" aria-label="Billing Counter Display and Static QR Code" class="hz-qr-section">
+                <div class="hz-qr-card">
+                  <img src="images/counter-qr.svg" alt="Static scannable QR code linking to Your Pharmacy public disclosure page" width="180" height="180" class="hz-qr-img">
+                </div>
+                <div class="min-w-0 flex-1 space-y-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="hz-updated-badge">Billing Counter Rule</span>
+                    <span class="text-[12px] font-semibold text-[#53A2C7]">Static &amp; Publicly Scannable</span>
+                  </div>
+                  <h2 class="text-[20px] md:text-[24px] font-bold tracking-tight text-[#111111]">Billing Counter URL &amp; QR Code Display</h2>
+                  <p class="text-[14px] leading-[1.55] text-[#475569]">Display this website URL and static QR code visibly at the billing counter so patients and UP FSDA inspectors can open this disclosure page instantly on their phones — no login, app, or phone number required.</p>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <code class="hz-url-display">https://yourpharmacy.example/#disclosure</code>
+                    <a href="qr-standee.html" class="hz-action-pill">QR →</a>
+                  </div>
+                  <p class="text-[12px] text-[#525252]">Before going live, regenerate the QR code with your final production domain (never use a staging or temporary link).</p>
+                </div>
+              </section>
+
+              <section id="disclosure" aria-label="Pharmacy Information and Regulatory Disclosures" class="space-y-4">
+                <div class="hz-disclosure-card">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4">
+                    <div>
+                      <h2 class="text-[20px] md:text-[24px] font-bold tracking-tight text-[#111111]">Pharmacy, Licence &amp; Pharmacist Disclosure</h2>
+                      <p class="text-[13px] font-medium text-[#475569]">UP FSDA Circular No. FSDA/OC/2026-27/3208 (dated 1 Oct 2026, effective 1 Nov 2026) — Demo placeholders.</p>
+                    </div>
+                    <a class="hz-action-pill-light shrink-0" href="qr-standee.html">Print Counter Poster</a>
+                  </div>
+                  <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-[13px]">
+                    <div class="rounded-xl bg-[#F8FAFC] p-4">
+                      <p class="font-bold text-[#111111]">1. Registered Firm Name</p>
+                      <p class="mt-1 font-semibold text-[#324E90]">Your Pharmacy (Demo Placeholder)</p>
+                      <p class="mt-1 text-[12px] text-[#475569]">Must match the drug licence exactly. GSTIN: 09AAACH0000A1Z5 (Demo)</p>
+                    </div>
+                    <div class="rounded-xl bg-[#F8FAFC] p-4">
+                      <p class="font-bold text-[#111111]">2. Drug Licence Numbers &amp; Validity</p>
+                      <p class="mt-1 text-[#475569]"><strong>Form 20:</strong> UP-MRT-20-DEMO-0000<br><strong>Form 21:</strong> UP-MRT-21-DEMO-0000</p>
+                      <p class="mt-1 text-[12px] font-semibold text-[#324E90]">Status: Active · Valid Upto: 31 Dec 2030 (Demo)</p>
+                    </div>
+                    <div class="rounded-xl bg-[#F8FAFC] p-4">
+                      <p class="font-bold text-[#111111]">3. Licence Holder Name</p>
+                      <p class="mt-1 font-semibold text-[#111111]">Mrs. Sunita Verma (Proprietor — Demo)</p>
+                      <p class="mt-1 text-[12px] text-[#475569]">Shop No. 12, Shastri Nagar, Meerut, UP – 250004</p>
+                    </div>
+                    <div class="rounded-xl bg-[#F8FAFC] p-4">
+                      <p class="font-bold text-[#111111] flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#53A2C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg> 4. Exact Premises Address</p>
+                      <p class="mt-1 text-[#475569]">Shop No. 12, Shastri Nagar, Meerut, Uttar Pradesh – 250004 (Demo)</p>
+                      <p class="mt-1 text-[12px] text-[#475569]">Matches licensed retail premises location.</p>
+                    </div>
+                    <div class="rounded-xl bg-[#F8FAFC] p-4 flex items-center gap-3">
+                      <img src="images/pharmacist-photo.svg" alt="Dr. Priya Sharma, Appointed Registered Pharmacist" width="56" height="56" class="h-[56px] w-[56px] shrink-0 rounded-xl object-cover">
+                      <div class="min-w-0">
+                        <p class="font-bold text-[#111111]">5. Appointed Pharmacist</p>
+                        <p class="mt-0.5 font-semibold text-[#324E90]">Dr. Priya Sharma, B.Pharm</p>
+                        <p class="text-[12px] text-[#475569] break-all">Reg: UPPC-REG-DEMO-00000 (Demo Photo)</p>
+                      </div>
+                    </div>
+                    <div class="rounded-xl bg-[#F8FAFC] p-4">
+                      <p class="font-bold text-[#111111]">6. Public Access &amp; Compliance</p>
+                      <p class="mt-1 text-[#475569]">Open public disclosure — no login, app download, or customer phone number required. No e-commerce / online medicine sale enabled.</p>
+                      <p class="mt-1 text-[12px] font-semibold text-[#324E90]">Weekly stock refreshed: 28 Dec 2026</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-2xl bg-amber-50 p-4 text-[13px] text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-amber-700 shrink-0 mt-0.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+                    <div>
+                      <p class="font-bold">UP FSDA Circular No. FSDA/OC/2026-27/3208 Notice</p>
+                      <p class="text-[12px] text-amber-900 mt-0.5">Replace all demo placeholders (firm name, Form 20/21 numbers, validity dates, proprietor name, recent pharmacist photograph, weekly stock list &amp; live QR URL) before publishing. Social/WhatsApp/Google Maps pages alone do not satisfy this rule.</p>
+                    </div>
+                  </div>
+                  <a class="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-[12px] font-bold text-amber-900 hover:bg-amber-100 shrink-0" href="qr-standee.html">QR</a>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+        <footer class="mt-8 md:mt-12 border-t border-[#E5E7EB] bg-[#F7F9FC] pb-[calc(var(--mobile-nav-height)+24px)] md:pb-8">
+          <div class="app-container py-6 md:py-10">
+            <div class="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <img alt="Your Pharmacy" class="h-9 w-9 shrink-0 rounded-xl object-cover" src="images/your-pharmacy-logo.svg">
+                  <span class="text-[17px] font-bold text-[#111111]">Your Pharmacy</span>
+                </div>
+                <p class="mt-3 text-[13px] font-medium text-[#667085] leading-relaxed">Public Transparency Disclosure Page (Demo) — Compliant structure for UP FSDA Circular No. FSDA/OC/2026-27/3208 (effective 1 Nov 2026). No login or online sale required.</p>
+                <div class="mt-3 space-y-1.5 text-[13px] text-[#667085]">
+                  <p class="flex items-start gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-4 w-4 shrink-0 mt-0.5 text-[#08783E]"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span>Shop No. 12, Shastri Nagar, Meerut, Uttar Pradesh - 250004 (Demo Address)</span>
+                  </p>
+                  <p class="flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone h-4 w-4 shrink-0 text-[#08783E]"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                    <span>+91 5872-000-000 (Demo)</span>
+                  </p>
+                  <p class="flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock h-4 w-4 shrink-0 text-[#08783E]"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                    <span>Mon – Sun: 8:00 AM – 10:00 PM</span>
+                  </p>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-[16px] font-semibold text-[#171717] mb-3">Pharmacy &amp; licensing</h3>
+                <ul class="space-y-2 text-[14px] font-normal leading-[1.6] text-[#525252]">
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#disclosure">About Pharmacy</a></li>
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#disclosure">Drug Licence Information</a></li>
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#pharmacist">Registered Pharmacist</a></li>
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#stock-list">Weekly Medicine Stock List</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-[16px] font-semibold text-[#171717] mb-3">Policies &amp; disclosures</h3>
+                <ul class="space-y-2 text-[14px] font-normal leading-[1.6] text-[#525252]">
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#disclosure">Regulatory Disclosures (UP FSDA)</a></li>
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#disclosure">View Disclosures</a></li>
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#stock-list">Medicine Delivery Policy</a></li>
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#disclosure">Return &amp; Refund Policy</a></li>
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#disclosure">Privacy Policy</a></li>
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#disclosure">Terms and Conditions</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-[16px] font-semibold text-[#171717] mb-3">Customer support</h3>
+                <ul class="space-y-2 text-[14px] font-normal leading-[1.6] text-[#525252]">
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#disclosure">Grievance Redressal</a></li>
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#disclosure">Contact Us</a></li>
+                  <li><a class="hover:text-[#08783E] transition-colors" href="#stock-list">Weekly Stock List</a></li>
+                  <li><a class="hover:text-[#08783E] transition-colors" href="qr-standee.html">QR</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="md:hidden space-y-2">
+              <div class="flex items-center gap-2.5 pb-2 border-b border-[#E5E7EB]">
+                <img alt="Your Pharmacy" class="h-8 w-8 shrink-0 rounded-lg object-cover" src="images/your-pharmacy-logo.svg">
+                <div>
+                  <p class="text-[15px] font-bold text-[#111111]">Your Pharmacy</p>
+                  <p class="text-[11px] font-medium text-[#667085]">Meerut, UP • Software Demonstration</p>
+                </div>
+              </div>
+              <div class="border-b border-[#E5E7EB]">
+                <button type="button" class="flex w-full items-center justify-between py-2.5 text-[13px] font-bold text-[#111111]"><span>Pharmacy Information</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 text-[#667085]"><path d="m6 9 6 6 6-6"></path></svg></button>
+              </div>
+              <div class="border-b border-[#E5E7EB]">
+                <button type="button" class="flex w-full items-center justify-between py-2.5 text-[13px] font-bold text-[#111111]"><span>Licence Details</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 text-[#667085]"><path d="m6 9 6 6 6-6"></path></svg></button>
+              </div>
+              <div class="border-b border-[#E5E7EB]">
+                <button type="button" class="flex w-full items-center justify-between py-2.5 text-[13px] font-bold text-[#111111]"><span>Registered Pharmacist</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 text-[#667085]"><path d="m6 9 6 6 6-6"></path></svg></button>
+              </div>
+              <div class="border-b border-[#E5E7EB]">
+                <button type="button" class="flex w-full items-center justify-between py-2.5 text-[13px] font-bold text-[#111111]"><span>Regulatory Disclosures</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 text-[#667085]"><path d="m6 9 6 6 6-6"></path></svg></button>
+              </div>
+              <div class="border-b border-[#E5E7EB]">
+                <button type="button" class="flex w-full items-center justify-between py-2.5 text-[13px] font-bold text-[#111111]"><span>Policies</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 text-[#667085]"><path d="m6 9 6 6 6-6"></path></svg></button>
+              </div>
+              <div class="border-b border-[#E5E7EB]">
+                <button type="button" class="flex w-full items-center justify-between py-2.5 text-[13px] font-bold text-[#111111]"><span>Customer Support</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 text-[#667085]"><path d="m6 9 6 6 6-6"></path></svg></button>
+              </div>
+              <div class="pt-2 text-[11px] text-[#667085] flex items-start gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check h-3.5 w-3.5 shrink-0 mt-0.5 text-[#08783E]"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                <span>Public Transparency Disclosure Page (Demo) — Compliant structure for UP FSDA Circular No. FSDA/OC/2026-27/3208 (effective 1 Nov 2026). No login or online sale required.</span>
+              </div>
+            </div>
+            <div class="mt-5 border-t border-[#E5E7EB] pt-4 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] md:text-[12px] text-[#667085]">
+              <p>© 2027 Your Pharmacy. Software Demonstration Interface.</p>
+              <p>Jurisdiction: Meerut, Uttar Pradesh</p>
+            </div>
+          </div>
+        </footer>
+        <div class="fixed left-0 right-0 bottom-0 z-40 px-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] pointer-events-none md:hidden">
+          <div class="mx-auto max-w-[480px] flex flex-col gap-[10px]">
+            <div style="transform: translate3d(0px, 0px, 0px); opacity: 1; pointer-events: auto; transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms;">
+              <nav aria-label="Mobile navigation" class="w-full min-h-[66px] rounded-[36px] bg-white p-[6px]" style="box-shadow: rgba(15, 23, 42, 0.14) 0px 8px 28px, rgba(15, 23, 42, 0.06) 0px 2px 8px;">
+                <div class="relative grid grid-cols-5 items-center">
+                  <div class="pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full bg-[#FFDA00]" style="transform: translate3d(0%, 0px, 0px); transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);"></div>
+                  <a class="relative z-10 flex min-h-[54px] flex-col items-center justify-center gap-[4px] rounded-full px-0.5 py-1.5 text-[#111111] transition-transform duration-150 active:scale-[0.94] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] active" href="#top">
+                    <div class="relative flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="h-[23px] w-[23px] scale-[1.08]"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    </div>
+                    <span class="text-[11px] leading-none whitespace-nowrap text-[#111111] font-semibold">Home</span>
+                  </a>
+                  <a class="relative z-10 flex min-h-[54px] flex-col items-center justify-center gap-[4px] rounded-full px-0.5 py-1.5 text-[#111111] transition-transform duration-150 active:scale-[0.94] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]" href="#stock-list">
+                    <div class="relative flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[23px] w-[23px]"><path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path></svg>
+                    </div>
+                    <span class="text-[11px] leading-none whitespace-nowrap text-[#111111] font-medium">Stock</span>
+                  </a>
+                  <button type="button" class="relative z-10 flex min-h-[54px] flex-col items-center justify-center gap-[4px] rounded-full px-0.5 py-1.5 text-[#111111] transition-transform duration-150 active:scale-[0.94] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]">
+                    <div class="relative flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[23px] w-[23px]"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+                    </div>
+                    <span class="text-[11px] leading-none whitespace-nowrap text-[#111111] font-medium">Search</span>
+                  </button>
+                  <a class="relative z-10 flex min-h-[54px] flex-col items-center justify-center gap-[4px] rounded-full px-0.5 py-1.5 text-[#111111] transition-transform duration-150 active:scale-[0.94] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]" href="#disclosure">
+                    <div class="relative flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[23px] w-[23px]"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                    </div>
+                    <span class="text-[11px] leading-none whitespace-nowrap text-[#111111] font-medium">Licence</span>
+                  </a>
+                  <a class="relative z-10 flex min-h-[54px] flex-col items-center justify-center gap-[4px] rounded-full px-0.5 py-1.5 text-[#111111] transition-transform duration-150 active:scale-[0.94] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]" href="#counter-qr">
+                    <div class="relative flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[23px] w-[23px]"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path></svg>
+                    </div>
+                    <span class="text-[11px] leading-none whitespace-nowrap text-[#111111] font-medium">QR</span>
+                  </a>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="sr-only"></div>
+      </div>
+    </div>
+<script src="vendor/qrcode.min.js" defer></script>
+<script src="data-store.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

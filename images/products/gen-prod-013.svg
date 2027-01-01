@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  
+  <defs>
+    <linearGradient id="ca-box" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E7F2F8"/>
+    </linearGradient>
+    <linearGradient id="ca-foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF3F7"/><stop offset="100%" stop-color="#C9D6E2"/>
+    </linearGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1E2D4F" stop-opacity="0.18"/><stop offset="100%" stop-color="#1E2D4F" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="204" cy="336" rx="134" ry="14" fill="url(#sh)"/>
+  <rect x="64" y="108" width="166" height="206" fill="url(#ca-box)"/>
+  <path d="M230 108 L266 92 L266 298 L230 314 Z" fill="#53A2C7"/>
+  <path d="M64 108 L100 92 L266 92 L230 108 Z" fill="#6CB3D4"/>
+  <rect x="64" y="108" width="166" height="44" fill="#324E90"/>
+  <text x="147" y="136" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">Ca + D3</text>
+  <text x="147" y="196" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="800" fill="#324E90">500</text>
+  <text x="147" y="218" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#53A2C7">CALCIUM mg</text>
+  <circle cx="147" cy="258" r="18" fill="#CFD661" opacity="0.5"/>
+  <circle cx="147" cy="258" r="10" fill="#CFD661"/>
+  <text x="147" y="294" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10" font-weight="600" fill="#4A5568">Bone Strength • 15 Tabs</text>
+  <g transform="rotate(8 274 242)">
+    <rect x="210" y="172" width="126" height="154" rx="10" fill="url(#ca-foil)"/>
+    <rect x="226" y="190" width="38" height="20" rx="10" fill="#FFFFFF"/><rect x="280" y="190" width="38" height="20" rx="10" fill="#FFFFFF"/>
+    <rect x="226" y="222" width="38" height="20" rx="10" fill="#FFFFFF"/><rect x="280" y="222" width="38" height="20" rx="10" fill="#FFFFFF"/>
+    <rect x="226" y="254" width="38" height="20" rx="10" fill="#FFFFFF"/><rect x="280" y="254" width="38" height="20" rx="10" fill="#FFFFFF"/>
+    <rect x="226" y="286" width="38" height="20" rx="10" fill="#FFFFFF"/><rect x="280" y="286" width="38" height="20" rx="10" fill="#FFFFFF"/>
+  </g>
+
+</svg>

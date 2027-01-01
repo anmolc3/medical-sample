@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  
+  <defs>
+    <linearGradient id="dg-body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CBE7EE"/><stop offset="28%" stop-color="#F2FBFC"/><stop offset="68%" stop-color="#D4ECF2"/><stop offset="100%" stop-color="#A8D3DF"/>
+    </linearGradient>
+    <linearGradient id="dg-cap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#253B6E"/><stop offset="40%" stop-color="#4A6EB5"/><stop offset="100%" stop-color="#1E2D4F"/>
+    </linearGradient>
+    <linearGradient id="dg-lbl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F0F8FA"/>
+    </linearGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1E2D4F" stop-opacity="0.18"/><stop offset="100%" stop-color="#1E2D4F" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="354" rx="76" ry="12" fill="url(#sh)"/>
+  <rect x="164" y="48" width="72" height="38" rx="8" fill="url(#dg-cap)"/>
+  <rect x="162" y="80" width="76" height="8" rx="3" fill="#1E2D4F"/>
+  <rect x="174" y="88" width="52" height="22" fill="#DDF0F4"/>
+  <path d="M174 108 Q128 122 128 164 L128 330 Q128 350 150 350 L250 350 Q272 350 272 330 L272 164 Q272 122 226 108 Z" fill="url(#dg-body)"/>
+  <rect x="136" y="172" width="128" height="140" rx="10" fill="url(#dg-lbl)"/>
+  <rect x="136" y="172" width="128" height="18" rx="4" fill="#53A2C7"/>
+  <text x="200" y="185" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="1">MINT FLAVOUR</text>
+  <path d="M204 208 C184 212 176 230 182 246 C198 250 218 240 222 220 C216 214 210 210 204 208 Z" fill="#CFD661"/>
+  <path d="M182 246 C194 234 206 222 220 212" stroke="#324E90" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="200" y="274" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16" font-weight="800" fill="#324E90">Antacid Gel</text>
+  <text x="200" y="294" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#53A2C7">200 ml • Fast Relief</text>
+  <rect x="148" y="128" width="12" height="206" rx="6" fill="#FFFFFF" opacity="0.45"/>
+
+</svg>

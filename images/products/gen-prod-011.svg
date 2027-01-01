@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  
+  <defs>
+    <linearGradient id="sup-box" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF0"/><stop offset="100%" stop-color="#FBFDD8"/>
+    </linearGradient>
+    <linearGradient id="sup-side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CFD661"/><stop offset="100%" stop-color="#B9C24B"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDF1F5"/><stop offset="50%" stop-color="#D4DCE6"/><stop offset="100%" stop-color="#B8C3D1"/>
+    </linearGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1E2D4F" stop-opacity="0.18"/><stop offset="100%" stop-color="#1E2D4F" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="204" cy="336" rx="134" ry="15" fill="url(#sh)"/>
+  <path d="M62 114 L228 114 L228 312 L62 312 Z" fill="url(#sup-box)"/>
+  <path d="M228 114 L268 96 L268 294 L228 312 Z" fill="url(#sup-side)"/>
+  <path d="M62 114 L102 96 L268 96 L228 114 Z" fill="#CFD661"/>
+  <rect x="62" y="142" width="166" height="28" fill="#324E90"/>
+  <text x="145" y="161" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" letter-spacing="0.8">DAILY MULTIVITAMIN</text>
+  <circle cx="145" cy="218" r="30" fill="#CFD661"/>
+  <circle cx="145" cy="218" r="19" fill="#FFFFFF" opacity="0.5"/>
+  <text x="145" y="224" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" font-weight="800" fill="#324E90">15x</text>
+  <text x="145" y="274" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#324E90">Vitamins + Minerals</text>
+  <text x="145" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#53A2C7">Energy &amp; Immunity</text>
+  <!-- Foil blister strip -->
+  <g transform="rotate(8 278 242)">
+    <rect x="218" y="176" width="120" height="148" rx="10" fill="url(#foil)"/>
+    <circle cx="244" cy="204" r="12" fill="#E3B23C"/><circle cx="278" cy="204" r="12" fill="#E3B23C"/><circle cx="312" cy="204" r="12" fill="#E3B23C"/>
+    <circle cx="244" cy="238" r="12" fill="#E3B23C"/><circle cx="278" cy="238" r="12" fill="#E3B23C"/><circle cx="312" cy="238" r="12" fill="#E3B23C"/>
+    <circle cx="244" cy="272" r="12" fill="#E3B23C"/><circle cx="278" cy="272" r="12" fill="#E3B23C"/><circle cx="312" cy="272" r="12" fill="#E3B23C"/>
+    <circle cx="244" cy="304" r="12" fill="#E3B23C"/><circle cx="278" cy="304" r="12" fill="#E3B23C"/><circle cx="312" cy="304" r="12" fill="#E3B23C"/>
+    <circle cx="240" cy="200" r="3.5" fill="#FFF3C4" opacity="0.8"/><circle cx="274" cy="234" r="3.5" fill="#FFF3C4" opacity="0.8"/><circle cx="308" cy="268" r="3.5" fill="#FFF3C4" opacity="0.8"/>
+  </g>
+
+</svg>

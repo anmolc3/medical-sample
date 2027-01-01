@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR — Your Pharmacy (UP FSDA Disclosure)</title>
+<link rel="icon" type="image/svg+xml" href="images/your-pharmacy-logo.svg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #F2F6FA;
+    color: #1A2744;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 520px;
+    width: 100%;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 9999px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    transition: background-color 0.15s ease;
+  }
+  .btn-primary { background: #324E90; color: #FFFFFF; }
+  .btn-primary:hover { background: #253B6E; }
+  .btn-secondary { background: #FFFFFF; color: #324E90; }
+  .btn-secondary:hover { background: #E7F2F8; }
+  .standee {
+    width: 100%;
+    max-width: 520px;
+    background: #FFFFFF;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(50, 78, 144, 0.14);
+    text-align: center;
+  }
+  .standee-top {
+    background: linear-gradient(135deg, #FBFDD8 0%, #E7F2F7 60%, #CFE3F0 100%);
+    padding: 28px 28px 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .brand img { width: 48px; height: 48px; border-radius: 14px; }
+  .brand h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #1A2744; }
+  .badge {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: #CFD661;
+    color: #1A2744;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .standee-body { padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .standee-body h2 { font-size: 22px; font-weight: 700; color: #1A2744; line-height: 1.25; }
+  .standee-body .sub { font-size: 14px; color: #4A5568; line-height: 1.5; max-width: 380px; }
+  .qr-box {
+    background: #F4F7FB;
+    padding: 18px;
+    border-radius: 24px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .qr-box img { width: 220px; height: 220px; display: block; border-radius: 12px; background: #FFFFFF; padding: 6px; }
+  .url-pill {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    background: #324E90;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    word-break: break-all;
+  }
+  .details {
+    width: 100%;
+    text-align: left;
+    background: #F4F7FB;
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: grid;
+    gap: 10px;
+    font-size: 13px;
+    color: #1A2744;
+  }
+  .details strong { color: #324E90; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+  .pharmacist {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .pharmacist img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+  .foot-note {
+    background: #FBFDD8;
+    color: #24396B;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    padding: 12px 18px;
+    width: 100%;
+  }
+  @media print {
+    body { background: #FFFFFF; padding: 0; }
+    .toolbar { display: none !important; }
+    .standee { box-shadow: none; max-width: 100%; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" class="btn btn-primary" onclick="window.print()">Print QR</button>
+    <a class="btn btn-secondary" href="index.html">← Back to Disclosure Page</a>
+  </div>
+
+  <article class="standee" aria-label="Printable Billing Counter QR">
+    <div class="standee-top">
+      <div class="brand">
+        <img src="images/your-pharmacy-logo.svg" alt="Your Pharmacy">
+        <h1>Your Pharmacy</h1>
+      </div>
+      <span class="badge">UP FSDA Circular No. FSDA/OC/2026-27/3208</span>
+    </div>
+
+    <div class="standee-body">
+      <div>
+        <h2>Scan for Licence, Pharmacist &amp; Weekly Medicine Stock</h2>
+        <p class="sub" style="margin-top:6px;">No login, app download, or phone number required. Public transparency disclosure as mandated for licensed pharmacies in Uttar Pradesh.</p>
+      </div>
+
+      <div class="qr-box">
+        <img src="images/counter-qr.svg" alt="Static QR code linking to Your Pharmacy public disclosure page">
+        <span style="font-size:12px;font-weight:600;color:#4A5568;">Point your phone camera to open instantly</span>
+      </div>
+
+      <div class="url-pill">https://yourpharmacy.example/#disclosure</div>
+
+      <div class="details">
+        <div>
+          <strong>Registered Firm Name &amp; Licence Holder</strong>
+          Your Pharmacy — Proprietor: Mrs. Sunita Verma (Demo Placeholder)
+        </div>
+        <div>
+          <strong>Drug Licence Numbers (Form 20 &amp; Form 21)</strong>
+          UP-MRT-20-DEMO-0000 / UP-MRT-21-DEMO-0000 (Valid Upto: 31 Dec 2030 — Demo)
+        </div>
+        <div>
+          <strong>Exact Licensed Premises Address</strong>
+          Shop No. 12, Shastri Nagar, Meerut, Uttar Pradesh – 250004 (Demo)
+        </div>
+        <div class="pharmacist">
+          <img src="images/pharmacist-photo.svg" alt="Dr. Priya Sharma, Registered Pharmacist">
+          <div>
+            <strong>Appointed Registered Pharmacist</strong>
+            Dr. Priya Sharma, B.Pharm · Reg: UPPC-REG-DEMO-00000 (Demo)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-note">
+      Demo Placeholder — Replace firm name, drug licence numbers, validity dates, pharmacist photograph, URL &amp; QR code before placing at the billing counter. Effective date of Circular: 1 November 2026.
+    </div>
+  </article>
+
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="data-store.js"></script>
+  <script>
+    (function () {
+      if (!window.YPStore || !window.YPStore.hasCustomData()) return;
+      const p = window.YPStore.loadData().profile;
+      document.title = "QR — " + p.firmName;
+      document.querySelector(".brand h1").textContent = p.firmName;
+      document.querySelector(".url-pill").textContent = p.publicUrl;
+      const ds = document.querySelectorAll(".details > div");
+      if (ds[0]) ds[0].innerHTML = "<strong>Registered Firm Name &amp; Licence Holder</strong>" + p.firmName + " — " + p.licenceHolder;
+      if (ds[1]) ds[1].innerHTML = "<strong>Drug Licence Numbers (Form 20 &amp; Form 21)</strong>" + p.form20 + " / " + p.form21 + " (Valid Upto: " + window.YPStore.formatDateDisplay(p.validUpto) + ")";
+      if (ds[2]) ds[2].innerHTML = "<strong>Exact Licensed Premises Address</strong>" + p.address;
+      const phImg = document.querySelector(".pharmacist img");
+      if (phImg && p.pharmacistPhoto) phImg.src = p.pharmacistPhoto;
+      const phTxt = document.querySelector(".pharmacist div");
+      if (phTxt) phTxt.innerHTML = "<strong>Appointed Registered Pharmacist</strong>" + p.pharmacistName + ", " + p.pharmacistQual + " · Reg: " + p.pharmacistReg;
+      if (typeof qrcode !== "undefined" && p.publicUrl) {
+        const qr = qrcode(0, "M");
+        qr.addData(p.publicUrl);
+        qr.make();
+        const box = document.querySelector(".qr-box");
+        const img = box.querySelector("img");
+        const wrap = document.createElement("div");
+        wrap.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 3, scalable: true }).replace(/#000000|black/gi, "#1A2744");
+        const svg = wrap.firstChild;
+        svg.style.width = "220px"; svg.style.height = "220px"; svg.style.borderRadius = "12px"; svg.style.background = "#FFFFFF"; svg.style.padding = "6px"; svg.style.display = "block";
+        img.replaceWith(svg);
+      }
+      document.querySelector(".foot-note").textContent = "Circular No. FSDA/OC/2026-27/3208 · Weekly stock last updated: " + window.YPStore.formatDateDisplay(p.lastUpdated) + ". Place visibly beside the billing counter.";
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,619 @@
+/* Remove borders everywhere while preserving layout, shadows, radii, and colors */
+*,
+*::before,
+*::after {
+  border-width: 0 !important;
+  border-color: transparent !important;
+}
+
+/* Color Hunt palette remap:
+   Cream: #FBFDD8 | Sage: #CFD661 | Sky Blue: #53A2C7 | Navy: #324E90 */
+:root {
+  --color-primary: #CFD661;
+  --color-primary-black: #1E2D4F;
+  --color-action-green: #324E90;
+  --color-action-green-hover: #253B6E;
+  --color-light-yellow: #FBFDD8;
+  --color-light-green: #E8F3F8;
+  --color-heading: #16233F;
+  --color-success: #324E90;
+  --font-color-action: #324E90;
+}
+
+/* Action Navy (#324E90) replacing old green (#08783E) */
+.bg-\[\#08783E\] {
+  background-color: #324E90 !important;
+}
+.text-\[\#08783E\] {
+  color: #324E90 !important;
+}
+.focus-visible\:ring-\[\#08783E\]:focus-visible {
+  --tw-ring-color: #53A2C7 !important;
+}
+@media (hover: hover) {
+  .hover\:bg-\[\#065F31\]:hover {
+    background-color: #253B6E !important;
+  }
+  .hover\:bg-\[\#08783E\]:hover {
+    background-color: #324E90 !important;
+  }
+  .hover\:text-\[\#065F31\]:hover {
+    color: #253B6E !important;
+  }
+  .hover\:text-\[\#08783E\]:hover {
+    color: #324E90 !important;
+  }
+  :is(:where(.group):hover .group-hover\:text-\[\#08783E\]) {
+    color: #324E90 !important;
+  }
+  .hover\:bg-\[\#FFF7D6\]:hover {
+    background-color: #FBFDD8 !important;
+  }
+  .hover\:bg-amber-100:hover {
+    background-color: #CFD661 !important;
+  }
+}
+.active\:bg-\[\#065F31\]:active {
+  background-color: #253B6E !important;
+}
+
+/* Headings subtly anchored to Deep Navy */
+.text-\[\#171717\],
+.text-\[\#111111\] {
+  color: #1A2744 !important;
+}
+
+/* Sage (#CFD661) & Cream (#FBFDD8) accents replacing bright yellow */
+.bg-\[\#FFDA00\] {
+  background-color: #CFD661 !important;
+}
+.bg-\[\#FFF5D6\] {
+  background-color: #FBFDD8 !important;
+}
+.text-\[\#8A5A00\] {
+  color: #324E90 !important;
+}
+.bg-amber-50 {
+  background-color: #FBFDD8 !important;
+}
+.text-amber-700 {
+  color: #53A2C7 !important;
+}
+.text-amber-900,
+.text-amber-950 {
+  color: #24396B !important;
+}
+
+/* Soft Sky Blue (#53A2C7 tint) surfaces replacing mint greens */
+.bg-\[\#E8F8EC\] {
+  background-color: #E7F2F8 !important;
+}
+.bg-\[\#E3F8EA\] {
+  background-color: #DFEEF6 !important;
+}
+.bg-\[\#F7F9FC\] {
+  background-color: #F2F6FA !important;
+}
+.bg-\[\#F8FAFC\] {
+  background-color: #F0F6FA !important;
+}
+
+/* Secondary icons inside footer & licence card in Sky Blue (#53A2C7) */
+footer svg.text-\[\#08783E\],
+section[aria-label="Pharmacy Information and Regulatory Disclosures"] svg.text-\[\#08783E\],
+header a[href*="prescription-upload"] svg.text-\[\#08783E\],
+section[aria-label="Prescription and Pharmacist Verification Information"] svg.h-5.w-5 {
+  color: #53A2C7 !important;
+}
+
+/* Search bar subtle cream/blue lift without borders */
+header form input,
+.md\:hidden form input {
+  background-color: #F5F8FB !important;
+}
+header form input:focus,
+.md\:hidden form input:focus {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 0 0 2px #53A2C7 !important;
+}
+
+/* Companion styles strictly for dynamic interactive states (modals, dropdowns,
+   toasts, badges, accordions, quantity stepper). */
+
+@keyframes badgePop {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.hz-badge-pop {
+  animation: 0.22s ease-out badgePop;
+}
+
+.hz-cart-badge-desktop {
+  border-radius: 9999px;
+  background-color: #CFD661;
+  padding: 2px 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: #1A2744;
+}
+
+.hz-cart-badge-mobile {
+  position: absolute;
+  right: -8px;
+  top: -6px;
+  display: flex;
+  height: 16px;
+  min-width: 16px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #324E90;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.hz-qty-stepper {
+  display: flex;
+  height: 34px;
+  min-width: 76px;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 10px;
+  background-color: #324E90;
+  padding: 0 4px;
+  color: #FFFFFF;
+}
+@media (width >= 64rem) {
+  .hz-qty-stepper {
+    height: 38px;
+  }
+}
+.hz-qty-stepper button {
+  display: flex;
+  height: 28px;
+  width: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #FFFFFF;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+.hz-qty-stepper button:hover {
+  background-color: #253B6E;
+}
+.hz-qty-stepper span {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+@media (width >= 64rem) {
+  .hz-qty-stepper span {
+    font-size: 14px;
+  }
+}
+
+.hz-wish-active svg {
+  fill: #324E90;
+  color: #324E90;
+  stroke: #324E90;
+}
+
+/* Pharmacist modal / bottom sheet */
+.hz-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: rgba(26, 39, 68, 0.45);
+}
+@media (width >= 48rem) {
+  .hz-modal-backdrop {
+    align-items: center;
+    padding: 16px;
+  }
+}
+.hz-modal-sheet {
+  display: flex;
+  width: 100%;
+  max-height: 90dvh;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  background-color: #FFFFFF;
+  box-shadow: 0 20px 25px -5px rgba(50, 78, 144, 0.16), 0 8px 10px -6px rgba(50, 78, 144, 0.1);
+}
+@media (width >= 48rem) {
+  .hz-modal-sheet {
+    max-width: 32rem;
+    border-radius: 16px;
+  }
+}
+.hz-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #F4F9FC;
+  padding: 16px 20px;
+  flex-shrink: 0;
+}
+.hz-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+.hz-modal-card {
+  border-radius: 16px;
+  background-color: #F4F7FB;
+  padding: 14px;
+}
+.hz-modal-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.hz-modal-row:first-child {
+  padding-top: 2px;
+}
+
+/* Search dropdown */
+.hz-search-dropdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 40;
+  max-height: 380px;
+  overflow-y: auto;
+  border-radius: 16px;
+  background-color: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(50, 78, 144, 0.16);
+  padding: 8px;
+}
+.hz-search-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #1A2744;
+  transition: background-color 0.15s ease;
+}
+.hz-search-item:hover {
+  background-color: #E7F2F8;
+}
+
+/* Mobile footer accordion body */
+.hz-accordion-panel {
+  padding-bottom: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #4A5568;
+}
+.hz-accordion-panel a {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 600;
+  color: #324E90;
+}
+.hz-accordion-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hz-accordion-links a {
+  margin-top: 0;
+  color: #324E90;
+  font-weight: 500;
+}
+.hz-accordion-links a:hover {
+  color: #53A2C7;
+}
+.hz-chevron-open {
+  transform: rotate(180deg);
+}
+
+/* Mobile search fullscreen overlay */
+.hz-mobile-search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+}
+
+/* Toast notification */
+.hz-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 98px;
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: calc(100vw - 32px);
+  border-radius: 12px;
+  background-color: #324E90;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(50, 78, 144, 0.25);
+  animation: 0.22s ease-out slideUpFade;
+}
+@media (width >= 48rem) {
+  .hz-toast {
+    bottom: 24px;
+  }
+}
+
+/* Smooth anchor scrolling */
+html {
+  scroll-behavior: smooth;
+}
+section[id] {
+  scroll-margin-top: 92px;
+}
+tr[id] {
+  scroll-margin-top: 100px;
+}
+tr:target {
+  background-color: #FBFDD8 !important;
+  transition: background-color 0.4s ease;
+}
+
+/* UP FSDA Disclosure, Weekly Stock List & Counter QR Section */
+.hz-disclosure-card {
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(50, 78, 144, 0.06);
+}
+@media (width >= 48rem) {
+  .hz-disclosure-card {
+    padding: 24px;
+  }
+}
+
+.hz-stock-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+@media (width >= 64rem) {
+  .hz-stock-header {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.hz-updated-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  background-color: #CFD661;
+  color: #1A2744;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hz-action-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9999px;
+  background-color: #324E90;
+  color: #FFFFFF;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.hz-action-pill:hover {
+  background-color: #253B6E;
+}
+
+.hz-action-pill-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9999px;
+  background-color: #E7F2F8;
+  color: #324E90;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.hz-action-pill-light:hover {
+  background-color: #D2E7F2;
+}
+
+.hz-table-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (width >= 40rem) {
+  .hz-table-controls {
+    flex-direction: row;
+  }
+}
+
+.hz-table-search {
+  flex: 1;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: #F2F6FA;
+  padding: 0 18px;
+  font-size: 14px;
+  color: #1A2744;
+  outline: none;
+}
+.hz-table-search:focus {
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 2px #53A2C7;
+}
+
+.hz-table-select {
+  height: 44px;
+  border-radius: 9999px;
+  background-color: #F2F6FA;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1A2744;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.hz-table-select:focus {
+  box-shadow: 0 0 0 2px #53A2C7;
+}
+
+.hz-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 16px;
+  background-color: #F8FBFD;
+}
+
+.hz-stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 820px;
+}
+.hz-stock-table thead tr {
+  background-color: #E7F2F8;
+  color: #1A2744;
+}
+.hz-stock-table th {
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+}
+.hz-stock-table td {
+  padding: 11px 14px;
+  vertical-align: top;
+  color: #4A5568;
+  line-height: 1.4;
+}
+.hz-stock-table tbody tr:nth-child(even) {
+  background-color: #F1F6FA;
+}
+.hz-stock-table tbody tr:hover {
+  background-color: #E7F2F8;
+}
+.hz-td-brand {
+  min-width: 190px;
+}
+.hz-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.hz-ptc {
+  font-weight: 700;
+  color: #324E90 !important;
+}
+
+.hz-stock-ok {
+  display: inline-block;
+  border-radius: 9999px;
+  background-color: #DFEEF6;
+  color: #324E90;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.hz-stock-low {
+  display: inline-block;
+  border-radius: 9999px;
+  background-color: #FBFDD8;
+  color: #24396B;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Billing Counter QR Section */
+.hz-qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  border-radius: 24px;
+  padding: 24px;
+  background: linear-gradient(120deg, #FBFDD8 0%, #E7F2F7 55%, #CFE3F0 100%);
+}
+@media (width >= 48rem) {
+  .hz-qr-section {
+    flex-direction: row;
+    padding: 28px 32px;
+    gap: 28px;
+  }
+}
+.hz-qr-card {
+  background-color: #FFFFFF;
+  padding: 14px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(50, 78, 144, 0.12);
+  flex-shrink: 0;
+}
+.hz-qr-img {
+  width: 164px;
+  height: 164px;
+  display: block;
+}
+.hz-url-display {
+  display: inline-block;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  color: #1A2744;
+  padding: 9px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+@media print {
+  header, footer, .fixed, .hz-table-controls, .hz-action-pill, .hz-action-pill-light {
+    display: none !important;
+  }
+  .hz-stock-table {
+    min-width: 0;
+    font-size: 10px;
+  }
+}
