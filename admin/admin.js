@@ -112,13 +112,92 @@
     }
   });
 
-  function doLogout() {
+  // --- Session Change Log (shown before logout) ---
+  const CHANGELOG_KEY = "yp_admin_changelog_v1";
+  function loadChangeLog() {
+    try {
+      const raw = sessionStorage.getItem(CHANGELOG_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch {
+      return [];
+    }
+  }
+  function saveChangeLog(list) {
+    try { sessionStorage.setItem(CHANGELOG_KEY, JSON.stringify(list.slice(-60))); } catch {}
+  }
+  function recordChange(label) {
+    const list = loadChangeLog();
+    const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    list.push({ label, time });
+    saveChangeLog(list);
+  }
+  function clearChangeLog() {
+    try { sessionStorage.removeItem(CHANGELOG_KEY); } catch {}
+  }
+
+  const logoutModal = document.getElementById("logout-modal");
+  function openLogoutModal() {
+    const list = loadChangeLog();
+    const countEl = document.getElementById("logout-change-count");
+    const descEl = document.getElementById("logout-desc");
+    const ul = document.getElementById("logout-changes-list");
+    const saveNote = document.getElementById("logout-save-note");
+    const saveBtn = document.getElementById("logout-modal-confirm");
+    const discardBtn = document.getElementById("logout-modal-discard");
+
+    countEl.textContent = `${list.length} ${list.length === 1 ? "change" : "changes"}`;
+    if (list.length === 0) {
+      descEl.textContent = "No changes were made in this session. Are you sure you want to log out?";
+      ul.innerHTML = `<li style="color:var(--muted);text-align:center;padding:6px 0;">All data is already up to date.</li>`;
+      saveNote.style.display = "none";
+      saveBtn.style.display = "none";
+      discardBtn.textContent = "Yes, Log Out";
+    } else {
+      descEl.textContent = "Save all changes from this session before logging out:";
+      ul.innerHTML = list
+        .slice()
+        .reverse()
+        .map(
+          (item) =>
+            `<li style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:#FFFFFF;border-radius:10px;padding:8px 10px;">` +
+            `<span style="display:flex;align-items:flex-start;gap:7px;font-weight:600;color:var(--ink);">` +
+            `<span style="color:var(--navy);font-weight:800;">•</span><span>${esc(item.label)}</span></span>` +
+            `<span style="color:var(--subtle);font-size:11px;white-space:nowrap;flex-shrink:0;">${esc(item.time)}</span>` +
+            `</li>`
+        )
+        .join("");
+      saveNote.style.display = "block";
+      saveBtn.style.display = "inline-flex";
+      discardBtn.textContent = "Log Out";
+    }
+    logoutModal.classList.add("open");
+    (list.length ? saveBtn : discardBtn).focus();
+  }
+  function closeLogoutModal() {
+    logoutModal.classList.remove("open");
+  }
+  function doLogout(saveAll) {
+    if (saveAll && typeof S !== "undefined") {
+      state = S.saveData(state);
+    }
+    clearChangeLog();
+    closeLogoutModal();
     try { sessionStorage.removeItem(SESSION_KEY); } catch {}
     showAdminShell(false);
     document.getElementById("login-id").focus();
+    if (saveAll) toast("All changes saved. Logged out safely.");
   }
-  document.getElementById("btn-logout").addEventListener("click", doLogout);
-  document.getElementById("btn-logout-top").addEventListener("click", doLogout);
+  document.getElementById("btn-logout").addEventListener("click", openLogoutModal);
+  document.getElementById("btn-logout-top").addEventListener("click", openLogoutModal);
+  document.getElementById("logout-modal-close").addEventListener("click", closeLogoutModal);
+  document.getElementById("logout-modal-cancel").addEventListener("click", closeLogoutModal);
+  document.getElementById("logout-modal-discard").addEventListener("click", () => doLogout(false));
+  document.getElementById("logout-modal-confirm").addEventListener("click", () => doLogout(true));
+  logoutModal.addEventListener("click", (e) => { if (e.target === logoutModal) closeLogoutModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && logoutModal.classList.contains("open")) closeLogoutModal();
+  });
 
   const authForm = document.getElementById("auth-form");
   if (authForm) {
@@ -149,6 +228,7 @@
       }
       const newHash = await sha256Hex(newPw);
       localStorage.setItem(AUTH_KEY, JSON.stringify({ id: newId, hash: newHash }));
+      recordChange(`Updated admin credentials (ID: ${newId})`);
       authForm.reset();
       document.getElementById("auth-new-id").value = newId;
       toast("Admin ID & password updated!");
@@ -200,8 +280,9 @@
     return "../" + p;
   }
 
-  function persist(msg) {
+  function persist(msg, changeLabel) {
     state = S.saveData(state);
+    if (changeLabel || msg) recordChange(changeLabel || msg);
     renderAll();
     if (msg) toast(msg);
   }
@@ -460,6 +541,7 @@
     if (!confirm("Reset all medicines and pharmacy details back to the 28 demo records?")) return;
     selectedIds.clear();
     state = S.resetData();
+    recordChange("Reset to 28 demo medicines & default profile");
     renderAll();
     toast("Reset to 28 demo records");
   });
@@ -907,9 +989,13 @@
         const sx = (img.width - minSide) / 2;
         const sy = (img.height - minSide) / 2;
         ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-        state.profile.pharmacistPhoto = canvas.toDataURL("image/jpeg", 0.86);
+        let webpUrl = canvas.toDataURL("image/webp", 0.88);
+        if (!webpUrl.startsWith("data:image/webp")) {
+          webpUrl = canvas.toDataURL("image/jpeg", 0.86);
+        }
+        state.profile.pharmacistPhoto = webpUrl;
         state.profile.pharmacistPhotoIsDemo = false;
-        persist("Pharmacist photograph updated!");
+        persist("Pharmacist photograph converted to WebP & updated!");
       };
       img.src = reader.result;
     };
@@ -938,6 +1024,14 @@
   function renderQrPanel() {
     const url = state.profile.publicUrl || "https://yourpharmacy.example/#disclosure";
     document.getElementById("qr-url-input").value = url;
+    const firmPreview = document.getElementById("qr-preview-firm");
+    if (firmPreview) firmPreview.textContent = state.profile.firmName || "Your Pharmacy";
+    const urlPreview = document.getElementById("qr-preview-url");
+    if (urlPreview) urlPreview.textContent = url;
+    const phImgPrev = document.getElementById("qr-preview-ph-img");
+    if (phImgPrev) phImgPrev.src = assetUrl(state.profile.pharmacistPhoto || "images/pharmacist-photo.svg");
+    const phNamePrev = document.getElementById("qr-preview-ph-name");
+    if (phNamePrev) phNamePrev.textContent = `${state.profile.pharmacistName || "Dr. Priya Sharma"}${state.profile.pharmacistQual ? ", " + state.profile.pharmacistQual : ""}`;
     const frame = document.getElementById("admin-qr-frame");
     latestQrSvg = buildQrSvg(url);
     if (latestQrSvg) {
@@ -956,37 +1050,34 @@
     renderQrPanel();
   });
 
+  document.getElementById("btn-dl-qr-pdf").addEventListener("click", () => {
+    if (!latestQrSvg) renderQrPanel();
+    window.YPPoster.downloadPosterPdf({
+      profile: state.profile,
+      qrSvg: latestQrSvg,
+      basePrefix: "../",
+      onDone: () => toast("Downloaded QR PDF"),
+    });
+  });
+
   document.getElementById("btn-dl-qr-svg").addEventListener("click", () => {
     if (!latestQrSvg) renderQrPanel();
-    const blob = new Blob([latestQrSvg], { type: "image/svg+xml" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "YourPharmacy-Counter-QR.svg";
-    a.click();
-    toast("Downloaded QR code SVG");
+    window.YPPoster.downloadPosterSvg({
+      profile: state.profile,
+      qrSvg: latestQrSvg,
+      basePrefix: "../",
+      onDone: () => toast("Downloaded QR SVG"),
+    });
   });
 
   document.getElementById("btn-dl-qr-png").addEventListener("click", () => {
     if (!latestQrSvg) renderQrPanel();
-    const img = new Image();
-    const svgBlob = new Blob([latestQrSvg], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(svgBlob);
-    img.onload = () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 900;
-      canvas.height = 900;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fillRect(0, 0, 900, 900);
-      ctx.drawImage(img, 0, 0, 900, 900);
-      URL.revokeObjectURL(url);
-      const a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = "YourPharmacy-Counter-QR.png";
-      a.click();
-      toast("Downloaded high-res QR code PNG");
-    };
-    img.src = url;
+    window.YPPoster.downloadPosterPng({
+      profile: state.profile,
+      qrSvg: latestQrSvg,
+      basePrefix: "../",
+      onDone: () => toast("Downloaded QR PNG"),
+    });
   });
 
   function renderAll() {

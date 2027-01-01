@@ -160,7 +160,7 @@
     },
     "Regulatory Disclosures": {
       content:
-        "UP FSDA Circular No. FSDA/OC/2026-27/3208 (dated 1 Oct 2026, effective 1 Nov 2026). Public disclosure only — no login, app download, or online medicine sales required.",
+        "UP FSDA Circular No. FSDA/OC/2026-27/3208 (dated 1 Oct 2026, effective 1 Nov 2026).",
       link: { label: "View Disclosures", href: "#disclosure" },
     },
     Policies: {
@@ -545,7 +545,7 @@
             <p style="padding-left:24px;margin-top:4px;font-size:13px;color:#4A5568;">Last Updated: <strong>${escHtml(dispUpdated)}</strong> (Updated weekly)</p>
           </div>
           <div style="border-radius:16px;background:#FBFDD8;padding:14px;font-size:12px;font-weight:500;line-height:1.5;color:#1A2744;">
-            UP FSDA Circular No. FSDA/OC/2026-27/3208 (effective 1 Nov 2026) — Public disclosure only; no login, app download, or online sale required. Replace placeholder details &amp; photo before publishing.
+            UP FSDA Circular No. FSDA/OC/2026-27/3208 (effective 1 Nov 2026). Replace placeholder details &amp; photo before publishing.
           </div>
           <div style="padding-top:4px;display:flex;gap:10px;">
             <a href="qr-standee.html" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#324E90;color:#fff;font-size:14px;font-weight:600;text-decoration:none;">QR</a>
