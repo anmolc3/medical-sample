@@ -68,7 +68,7 @@
           if (pImg && p.pharmacistPhoto) pImg.src = p.pharmacistPhoto;
           const div = cards[4].querySelector("div");
           if (div) {
-            div.innerHTML = `<p class="font-bold text-[#111111]">5. Appointed Pharmacist</p><p class="mt-0.5 font-semibold text-[#324E90]">${escHtml(p.pharmacistName)}, ${escHtml(p.pharmacistQual)}</p><p class="text-[12px] text-[#475569] break-all">Reg: ${escHtml(p.pharmacistReg)}</p>`;
+            div.innerHTML = `<p class="font-bold text-[#111111] flex items-center gap-1.5"><img src="images/icons/pharmacist.svg" alt="" width="18" height="18" class="h-[18px] w-[18px] shrink-0 object-contain">5. Appointed Pharmacist</p><p class="mt-0.5 font-semibold text-[#324E90]">${escHtml(p.pharmacistName)}, ${escHtml(p.pharmacistQual)}</p><p class="text-[12px] text-[#475569] break-all">Reg: ${escHtml(p.pharmacistReg)}</p>`;
           }
         }
         if (cards[5]) {

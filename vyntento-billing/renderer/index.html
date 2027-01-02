@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vyntento Pharmacy Billing — Online &amp; Offline POS</title>
+  <link rel="icon" type="image/png" href="../assets/vyntento-favicon.png" />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-box brand-box-logo">
+        <img src="../assets/vyntento-logo-dark-bg.webp" alt="Vyntento" class="brand-wordmark" />
+        <div class="brand-sub">Pharmacy Billing POS</div>
+      </div>
+
+      <div class="nav-section-label">Billing &amp; Stock</div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="pos">
+          <span class="nav-ico">🧾</span>
+          <span>New Bill <span class="hi">(बिलिंग)</span></span>
+          <span class="nav-key">F2</span>
+        </button>
+        <button class="nav-btn" data-view="bills">
+          <span class="nav-ico">🗂️</span>
+          <span>Previous Bills</span>
+          <span class="nav-key">F3</span>
+        </button>
+        <button class="nav-btn" data-view="inventory">
+          <span class="nav-ico">💊</span>
+          <span>Stock &amp; Expiry</span>
+          <span class="nav-key">F6</span>
+        </button>
+        <button class="nav-btn" data-view="purchases">
+          <span class="nav-ico">📦</span>
+          <span>Purchases (GST)</span>
+        </button>
+        <button class="nav-btn" data-view="ledger">
+          <span class="nav-ico">📒</span>
+          <span>Credit Ledger <span class="hi">(उधार)</span></span>
+        </button>
+      </nav>
+
+      <div class="nav-section-label">Insights &amp; Sync</div>
+      <nav class="nav-list">
+        <button class="nav-btn" data-view="reports">
+          <span class="nav-ico">📊</span>
+          <span>Reports Hub</span>
+        </button>
+        <button class="nav-btn" data-view="sync">
+          <span class="nav-ico">🔄</span>
+          <span>Website Sync</span>
+          <span class="nav-badge" id="nav-queue-badge" style="display:none">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-section-label">Store &amp; Help</div>
+      <nav class="nav-list">
+        <button class="nav-btn" data-view="settings">
+          <span class="nav-ico">⚙️</span>
+          <span>Settings</span>
+        </button>
+        <button class="nav-btn" data-view="guide">
+          <span class="nav-ico">📖</span>
+          <span>Guide <span class="hi">(सहायता)</span></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-contact">
+          <div><a href="https://vyntento.site" target="_blank" rel="noopener">vyntento.site</a></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <!-- Sticky Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+          <div>
+            <h1 class="page-title" id="topbar-title">POS Billing</h1>
+            <div class="page-sub" id="topbar-sub">F2 New Bill • F3 Previous Bills • F6 Stock Lookup • Works Online &amp; Offline</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="sync-pill offline" id="sync-status-pill" data-goto="sync" title="Click for sync details">
+            <span class="dot"></span>
+            <span id="sync-status-text">Online • Local</span>
+          </button>
+          <button class="btn btn-lime btn-sm" id="btn-sync-now">Sync Now</button>
+          <a class="btn btn-whatsapp btn-sm" id="topbar-whatsapp" href="https://wa.me/" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.94 1.38-.49.07-1.12.1-1.8-.11-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36h.55c.17 0 .41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+            <span class="hi">WhatsApp करें</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. POS BILLING VIEW (F2) -->
+        <section class="view active" id="view-pos">
+          <div id="setup-welcome-banner" class="hidden" style="margin-bottom:14px"></div>
+          <div class="kpi-grid">
+            <div class="kpi-card dark">
+              <div class="kpi-label">Today's Sales <span class="hi">(आज की बिक्री)</span></div>
+              <div class="kpi-val" id="kpi-today-sales">₹0</div>
+              <div class="kpi-sub" id="kpi-today-bills">0 bills saved locally</div>
+            </div>
+            <div class="kpi-card accent">
+              <div class="kpi-label">Medicines in Stock</div>
+              <div class="kpi-val" id="kpi-stock-count">0</div>
+              <div class="kpi-sub" id="kpi-low-stock">0 low stock alerts</div>
+            </div>
+            <div class="kpi-card gold">
+              <div class="kpi-label">Expiry Alerts <span class="hi">(एक्सपायरी)</span></div>
+              <div class="kpi-val" id="kpi-expiry-alerts">0</div>
+              <div class="kpi-sub" id="kpi-expired-count">0 expired</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pending Credit <span class="hi">(कुल उधार)</span></div>
+              <div class="kpi-val" id="kpi-credit-due">₹0</div>
+              <div class="kpi-sub" id="kpi-credit-parties">0 parties with dues</div>
+            </div>
+          </div>
+
+          <div class="pos-grid">
+            <!-- Cart + Search -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Fast Billing Desk <span class="hi">(बिलिंग)</span></h2>
+                  <span class="page-sub">Search by medicine name, salt composition, or batch number</span>
+                </div>
+                <div class="toolbar">
+                  <span class="tag tag-ok">Online &amp; Offline Auto-Save</span>
+                  <button class="btn btn-sm" id="btn-clear-cart">Clear Bill</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="pos-search-bar">
+                  <input id="pos-search" class="input input-lg" type="text" placeholder="Type medicine name, salt or batch…" autocomplete="off" />
+                  <div id="pos-search-results" class="search-dropdown hidden"></div>
+                </div>
+                <div class="quick-picks" id="pos-quick-picks"></div>
+
+                <div class="table-wrap" style="margin-top:14px">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Medicine / Batch</th>
+                        <th class="num">MRP</th>
+                        <th class="num">Rate</th>
+                        <th class="num">Qty</th>
+                        <th class="num">Disc %</th>
+                        <th class="num">GST %</th>
+                        <th class="num">Amount</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="pos-cart-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bill Summary Panel -->
+            <div class="card summary-panel">
+              <div class="card-head">
+                <h2 class="card-title">Bill Summary</h2>
+                <span class="tag tag-dark" id="pos-next-bill-no">INV-1001</span>
+              </div>
+              <div class="card-body">
+                <div class="field">
+                  <label for="pos-customer">Customer / Patient Name</label>
+                  <input id="pos-customer" class="input" type="text" placeholder="Walk-in Customer" />
+                </div>
+                <div class="field">
+                  <label>Payment Mode</label>
+                  <div class="pay-modes" id="pos-pay-modes">
+                    <button type="button" class="pay-btn active" data-mode="Cash">Cash</button>
+                    <button type="button" class="pay-btn" data-mode="UPI">UPI</button>
+                    <button type="button" class="pay-btn" data-mode="Card">Card</button>
+                    <button type="button" class="pay-btn" data-mode="Credit">उधार</button>
+                  </div>
+                </div>
+                <div class="field hidden" id="pos-party-wrap">
+                  <label for="pos-party">Select Credit Party <span class="hi">(उधार खाता)</span></label>
+                  <select id="pos-party" class="select"></select>
+                </div>
+
+                <div style="border-top:1px solid var(--line-soft); padding-top:8px; margin-top:8px">
+                  <div class="summary-row"><span>Items</span><strong id="sum-items">0</strong></div>
+                  <div class="summary-row"><span>Discount</span><strong id="sum-discount">₹0.00</strong></div>
+                  <div class="summary-row"><span>Taxable Value</span><strong id="sum-taxable">₹0.00</strong></div>
+                  <div class="summary-row"><span>Total GST (CGST+SGST)</span><strong id="sum-gst">₹0.00</strong></div>
+                </div>
+
+                <div class="summary-grand">
+                  <span class="label">GRAND TOTAL</span>
+                  <span class="val" id="sum-grand">₹0.00</span>
+                </div>
+
+                <div style="display:grid; gap:8px; margin-top:12px">
+                  <button class="btn btn-primary btn-lg" id="btn-save-print-bill">Save &amp; Print GST Bill</button>
+                  <button class="btn btn-lime" id="btn-save-only-bill">Save Bill (No Print)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PREVIOUS BILLS VIEW (F3) -->
+        <section class="view" id="view-bills">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Previous Bills &amp; Reprint <span class="hi">(पुराने बिल)</span></h2>
+                <span class="page-sub">Search invoices and reprint in Thermal (58mm/80mm) or A4 format</span>
+              </div>
+              <div class="toolbar">
+                <input id="bills-search" class="input" style="width:230px" placeholder="Search bill no or customer…" />
+                <button class="btn btn-sm" id="btn-export-bills-csv">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bill No</th>
+                    <th>Date &amp; Time</th>
+                    <th>Customer</th>
+                    <th>Mode</th>
+                    <th class="num">Items</th>
+                    <th class="num">GST</th>
+                    <th class="num">Total</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bills-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. INVENTORY / STOCK & EXPIRY VIEW (F6) -->
+        <section class="view" id="view-inventory">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Inventory, Batch &amp; Expiry <span class="hi">(स्टॉक व एक्सपायरी)</span></h2>
+                <span class="page-sub">Track MRP, purchase cost, GST %, batch, expiry alerts &amp; live quantities</span>
+              </div>
+              <div class="toolbar">
+                <input id="inv-search" class="input" style="width:210px" placeholder="Search name, salt, batch…" />
+                <select id="inv-filter" class="select" style="width:155px">
+                  <option value="all">All Medicines</option>
+                  <option value="low">Low Stock Only</option>
+                  <option value="expiring">Expiring ≤ 90d</option>
+                  <option value="expired">Expired Only</option>
+                </select>
+                <button class="btn btn-sm" id="btn-export-inv-csv">Export CSV</button>
+                <button class="btn btn-primary btn-sm" id="btn-add-med">+ Add Medicine</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Medicine &amp; Salt</th>
+                    <th>Batch / Rack</th>
+                    <th>Expiry</th>
+                    <th class="num">MRP</th>
+                    <th class="num">Cost</th>
+                    <th class="num">Sale Rate</th>
+                    <th class="num">GST %</th>
+                    <th class="num">Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inv-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PURCHASES VIEW -->
+        <section class="view" id="view-purchases">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Purchase Invoices (GST Input)</h2>
+                <span class="page-sub">Used automatically to compute Sales GST vs Purchase GST in the GST Report</span>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-add-purchase">+ Add Purchase Bill</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Supplier</th>
+                    <th>Invoice No</th>
+                    <th class="num">Taxable</th>
+                    <th class="num">GST %</th>
+                    <th class="num">GST Amt</th>
+                    <th class="num">Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="purchases-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CREDIT LEDGER (उधार) VIEW -->
+        <section class="view" id="view-ledger">
+          <div class="party-split">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Credit Parties <span class="hi">(उधार)</span></h2>
+                <button class="btn btn-primary btn-sm" id="btn-add-party">+ Party</button>
+              </div>
+              <div id="party-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="ledger-party-title">Select a party</h2>
+                  <div class="page-sub" id="ledger-party-note">Track credit sales, payments received &amp; running balance</div>
+                </div>
+                <div class="toolbar">
+                  <button class="btn btn-sm" id="btn-record-credit">+ Add Credit</button>
+                  <button class="btn btn-lime btn-sm" id="btn-record-payment">+ Receive Payment</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="ledger-party-kpis"></div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Date</th><th>Type</th><th>Note</th><th class="num">Amount</th></tr>
+                    </thead>
+                    <tbody id="ledger-entries-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. REPORTS HUB -->
+        <section class="view" id="view-reports">
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-head">
+              <div class="seg-tabs" id="report-tabs">
+                <button class="seg-btn active" data-rtab="gst">GST Report</button>
+                <button class="seg-btn" data-rtab="profit">Profit <span class="hi">(मुनाफ़ा)</span></button>
+                <button class="seg-btn" data-rtab="expiry">Expiry <span class="hi">(एक्सपायरी)</span></button>
+                <button class="seg-btn" data-rtab="credit">Credit <span class="hi">(उधार)</span></button>
+              </div>
+              <div class="toolbar">
+                <input type="date" id="rep-from" class="input" style="width:142px" />
+                <span style="font-size:12px;color:var(--ink-muted)">to</span>
+                <input type="date" id="rep-to" class="input" style="width:142px" />
+                <button class="btn btn-sm" id="btn-rep-csv">Export CSV</button>
+                <button class="btn btn-primary btn-sm" id="btn-rep-print">Print / PDF</button>
+              </div>
+            </div>
+          </div>
+          <div id="report-content"></div>
+        </section>
+
+        <!-- 7. CLOUD / WEBSITE SYNC VIEW -->
+        <section class="view" id="view-sync">
+          <div class="kpi-grid">
+            <div class="kpi-card dark">
+              <div class="kpi-label">Connection &amp; Sync Status</div>
+              <div class="kpi-val" id="sync-kpi-status" style="font-size:18px">Online • Local</div>
+              <div class="kpi-sub" id="sync-kpi-detail">Auto-switches to Offline Mode without internet</div>
+            </div>
+            <div class="kpi-card accent">
+              <div class="kpi-label">Last Synced</div>
+              <div class="kpi-val" id="sync-kpi-last" style="font-size:18px">Never</div>
+              <div class="kpi-sub">Pushes name, MRP, qty &amp; timestamp</div>
+            </div>
+            <div class="kpi-card gold">
+              <div class="kpi-label">Offline Retry Queue</div>
+              <div class="kpi-val" id="sync-kpi-queue">0</div>
+              <div class="kpi-sub">Bills offline never lose updates</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Sync Endpoint</div>
+              <div class="kpi-val" id="sync-kpi-mode" style="font-size:18px">Not Set</div>
+              <div class="kpi-sub">Configure in Settings → Website Sync API</div>
+            </div>
+          </div>
+          <div class="split-grid">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Online &amp; Offline Auto-Sync</h2>
+                <button class="btn btn-primary btn-sm" id="btn-sync-tab-now">Sync Now</button>
+              </div>
+              <div class="card-body">
+                <p style="margin-top:0;color:var(--ink-muted)">Works seamlessly <strong>online and offline</strong>. When internet is unavailable, all bills and stock changes save locally in your computer and automatically sync every <strong>60 minutes</strong> (or immediately when internet reconnects).</p>
+                <h3 style="font-size:13px;margin:14px 0 8px">Pending Queue Items</h3>
+                <div id="sync-queue-list" class="table-wrap"></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Live API Payload Preview</h2>
+                <span class="tag tag-info">POST JSON</span>
+              </div>
+              <div class="card-body">
+                <pre class="json-pre" id="sync-payload-pre"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. SETTINGS VIEW -->
+        <section class="view" id="view-settings">
+          <div class="split-grid">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Store &amp; Invoice Settings</h2>
+                <button class="btn btn-primary btn-sm" id="btn-save-settings">Save Settings</button>
+              </div>
+              <div class="card-body">
+                <div class="form-grid">
+                  <div class="field"><label>Medical Store Name</label><input id="set-store-name" class="input" placeholder="e.g. Gupta Medical Store" /></div>
+                  <div class="field"><label>Proprietor / Holder</label><input id="set-owner-name" class="input" placeholder="Owner full name" /></div>
+                </div>
+                <div class="form-grid">
+                  <div class="field"><label>GSTIN</label><input id="set-gstin" class="input" placeholder="Optional GSTIN" /></div>
+                  <div class="field"><label>Drug Licence No(s)</label><input id="set-dl" class="input" placeholder="Form 20 / Form 21 licence no." /></div>
+                </div>
+                <div class="field"><label>Store Address</label><input id="set-address" class="input" placeholder="Full shop address" /></div>
+                <div class="form-grid">
+                  <div class="field"><label>Invoice Prefix</label><input id="set-prefix" class="input" placeholder="INV" /></div>
+                  <div class="field">
+                    <label>Default Thermal Width</label>
+                    <select id="set-thermal-width" class="select">
+                      <option value="80mm">80mm Thermal Roll</option>
+                      <option value="58mm">58mm Thermal Roll</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Store WhatsApp Link (optional, no phone hardcoded)</label>
+                  <input id="set-whatsapp" class="input" placeholder="https://wa.me/..." />
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Website Sync API (Online Mode)</h2>
+                  <button class="btn btn-lime btn-sm" id="btn-save-sync-settings">Save API</button>
+                </div>
+                <div class="card-body">
+                  <div class="field"><label>Store Website URL</label><input id="set-website" class="input" placeholder="https://vyntento.site" /></div>
+                  <div class="field"><label>Sync API Endpoint (POST JSON)</label><input id="set-sync-url" class="input" placeholder="https://your-api-endpoint/sync" /></div>
+                  <div class="page-sub">Leave empty to work purely locally. As soon as an endpoint is added, stock auto-syncs online every hour and queues safely offline whenever internet drops.</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Local Database &amp; Backup</h2>
+                </div>
+                <div class="card-body">
+                  <div id="db-info-box" style="font-size:12.5px;color:var(--ink-muted);margin-bottom:12px"></div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button class="btn btn-sm" id="btn-backup-json">Export DB Backup (.json)</button>
+                    <button class="btn btn-danger btn-sm" id="btn-reset-seed">Clear All Local Data</button>
+                  </div>
+                  <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--ink-muted)">
+                    <strong>Vyntento:</strong> <a href="https://vyntento.site" target="_blank" rel="noopener">vyntento.site</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. BUILT-IN INSTRUCTION GUIDE VIEW -->
+        <section class="view" id="view-guide">
+          <div class="bonus-hero" style="border-color:var(--lime)">
+            <div>
+              <span class="tag tag-ok">QUICK START GUIDE</span>
+              <div class="bonus-hero-title" style="color:var(--lime)">Vyntento Pharmacy Billing — Instruction Guide</div>
+              <div class="bonus-hero-sub hi">ऑनलाइन और ऑफ़लाइन दोनों में काम करता है — 5 मिनट में बिलिंग, स्टॉक, उधार खाता और रिपोर्ट्स शुरू करें।</div>
+            </div>
+            <button class="btn btn-gold" data-goto="settings">Open Store Settings</button>
+          </div>
+
+          <div class="split-grid" style="margin-bottom:14px">
+            <div class="card">
+              <div class="card-head"><h2 class="card-title">Step-by-Step Setup <span class="hi">(शुरुआत कैसे करें)</span></h2></div>
+              <div class="card-body guide-steps">
+                <div class="guide-step">
+                  <div class="guide-num">1</div>
+                  <div>
+                    <strong>Enter Store Details <span class="hi">(दुकान की जानकारी भरें)</span></strong>
+                    <p>Go to <strong>Settings</strong> → add Store Name, Proprietor, GSTIN, Drug Licence No, Address, Invoice Prefix, and your WhatsApp link (<code>https://wa.me/...</code>). Click <strong>Save Settings</strong>.</p>
+                  </div>
+                </div>
+                <div class="guide-step">
+                  <div class="guide-num">2</div>
+                  <div>
+                    <strong>Add Medicines &amp; Stock <span class="hi">(दवाइयाँ जोड़ें)</span></strong>
+                    <p>Press <strong>F6</strong> (Stock &amp; Expiry) → <strong>+ Add Medicine</strong>. Enter Name, Salt, Batch, Expiry Date, MRP, Purchase Cost, Sale Rate, GST %, and Qty. Low-stock and expiry alerts appear automatically.</p>
+                  </div>
+                </div>
+                <div class="guide-step">
+                  <div class="guide-num">3</div>
+                  <div>
+                    <strong>Create a GST Bill <span class="hi">(बिल बनाएँ)</span></strong>
+                    <p>Press <strong>F2</strong> (New Bill) → type medicine name, salt or batch → press <strong>Enter</strong> to add. Adjust Qty or Discount %, choose <strong>Cash / UPI / Card / उधार</strong>, and click <strong>Save &amp; Print GST Bill</strong>. Stock deducts instantly.</p>
+                  </div>
+                </div>
+                <div class="guide-step">
+                  <div class="guide-num">4</div>
+                  <div>
+                    <strong>Print / Share Invoice <span class="hi">(प्रिंट व WhatsApp शेयर)</span></strong>
+                    <p>Choose <strong>Thermal 80mm</strong>, <strong>Thermal 58mm</strong>, or <strong>A4 Tax Invoice</strong>. Click <strong>Print / Save PDF</strong> or <strong>Share on WhatsApp</strong>. Press <strong>F3</strong> anytime to reprint old bills.</p>
+                  </div>
+                </div>
+                <div class="guide-step">
+                  <div class="guide-num">5</div>
+                  <div>
+                    <strong>Track Credit Ledger <span class="hi">(उधार खाता)</span></strong>
+                    <p>Open <strong>Credit Ledger (उधार)</strong> → click <strong>+ Party</strong> to add regular customers/clinics. Select <strong>उधार</strong> during billing or click <strong>+ Receive Payment</strong> when paid.</p>
+                  </div>
+                </div>
+                <div class="guide-step">
+                  <div class="guide-num">6</div>
+                  <div>
+                    <strong>Reports &amp; Backup <span class="hi">(रिपोर्ट्स व बैकअप)</span></strong>
+                    <p>Open <strong>Purchases (GST)</strong> to enter supplier bills, then visit <strong>Reports Hub</strong> for GST, Profit (<span class="hi">मुनाफ़ा</span>), Expiry (<span class="hi">एक्सपायरी</span>), and Credit (<span class="hi">उधार</span>) reports. Export CSV (Excel) or Print/PDF anytime. Use <strong>Settings → Export DB Backup (.json)</strong> weekly for safety.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="card">
+                <div class="card-head"><h2 class="card-title">Keyboard Shortcuts <span class="hi">(कीबोर्ड शॉर्टकट)</span></h2></div>
+                <div class="card-body" style="padding:0">
+                  <table class="data-table">
+                    <thead><tr><th>Key</th><th>Action</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="tag tag-dark">F2</span></td><td>Open New Bill (POS Billing)</td></tr>
+                      <tr><td><span class="tag tag-dark">F3</span></td><td>Open Previous Bills / Reprint</td></tr>
+                      <tr><td><span class="tag tag-dark">F6</span></td><td>Open Stock &amp; Expiry Lookup</td></tr>
+                      <tr><td><span class="tag tag-dark">↑ / ↓</span></td><td>Move through medicine search results</td></tr>
+                      <tr><td><span class="tag tag-dark">Enter</span></td><td>Add highlighted medicine to bill</td></tr>
+                      <tr><td><span class="tag tag-dark">Esc</span></td><td>Close open popup or search dropdown</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head"><h2 class="card-title">Online &amp; Offline Sync</h2></div>
+                <div class="card-body" style="font-size:13px;color:var(--ink-muted)">
+                  <p style="margin-top:0"><strong>Automatic switching:</strong> Every bill saves safely on your computer even without internet. When internet returns, queued updates sync automatically to your configured Website Sync API.</p>
+                  <p>To connect your website, add your endpoint URL in <strong>Settings → Website Sync API</strong>. You can also export CSV anytime from <strong>Stock &amp; Expiry → Export CSV</strong>.</p>
+                  <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                    <a class="btn btn-whatsapp btn-sm" id="guide-whatsapp" href="https://wa.me/" target="_blank" rel="noopener"><span class="hi">WhatsApp करें</span></a>
+                    <a class="btn btn-sm" href="https://vyntento.site" target="_blank" rel="noopener">vyntento.site</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal" id="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Modal</h3>
+        <button class="btn btn-sm" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- Print Area -->
+  <div id="print-root"></div>
+
+  <!-- Toasts -->
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/invoice.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

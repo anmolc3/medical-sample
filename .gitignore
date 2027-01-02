@@ -2,3 +2,12 @@ _sitepeel/
 sitepeel-hatzo.zip
 .DS_Store
 Thumbs.db
+Vyntento-Pharmacy-Billing-Setup-1.0.0.exe
+Medical-Billing-Setup-0.7.0.exe
+*.exe
+*.blockmap
+vyntento-billing/node_modules/
+vyntento-billing/dist/
+vyntento-billing/dist-build/
+vyntento-billing/dist-clean/
+vyntento-billing/dist-final/

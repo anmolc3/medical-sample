@@ -1,0 +1,50 @@
+{
+  "name": "vyntento-pharmacy-billing",
+  "productName": "Vyntento Pharmacy Billing",
+  "version": "1.0.0",
+  "description": "Online + offline-first pharmacy billing, inventory, ledger, reporting & website sync app by Vyntento (vyntento.site)",
+  "author": "Vyntento",
+  "homepage": "https://vyntento.site",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist:win": "electron-builder --win nsis --config.directories.output=dist-final",
+    "check": "node --check electron/main.js && node --check electron/preload.js && node --check renderer/js/db.js && node --check renderer/js/seed.js && node --check renderer/js/sync.js && node --check renderer/js/invoice.js && node --check renderer/js/reports.js && node --check renderer/js/app.js"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "site.vyntento.pharmacybilling",
+    "productName": "Vyntento Pharmacy Billing",
+    "directories": {
+      "output": "dist-final"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "verifyUpdateCodeSignature": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Vyntento-Pharmacy-Billing-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vyntento Pharmacy Billing"
+    }
+  }
+}
